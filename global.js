@@ -79,3 +79,18 @@ window.addEventListener('scroll', () => {
     while (host.children.length > 3) host.firstChild.remove();
   };
 })();
+
+document.addEventListener("click", function (event) {
+  var button = event.target.closest(".pageInfo");
+  if (!button) return;
+
+  var summary = document.getElementById(button.getAttribute("aria-controls"));
+  if (!summary) {
+    console.error("Page information panel is missing.");
+    return;
+  }
+
+  var expanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!expanded));
+  summary.hidden = expanded;
+});

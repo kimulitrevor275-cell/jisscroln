@@ -13,7 +13,7 @@
   <script src="/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Outfit:wght@100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap">
   <link rel="stylesheet" href="/global.css">
   <script src="/global.js"></script>
   <style>
@@ -24,8 +24,8 @@
       --border: rgba(255,255,255,0.08);
       --text: #f3f3f3;
       --muted: #a9afb7;
-      --accent: #6ea0c9;
-      --accent-2: #76def8;
+      --accent: var(--site-accent);
+      --accent-2: var(--site-accent);
       --danger: #ff7f7f;
       --success: #8fe3a5;
       --shadow: rgba(0, 0, 0, 0.35);
@@ -38,8 +38,8 @@
       --border: rgba(13, 18, 28, 0.08);
       --text: #121212;
       --muted: #4f5d6d;
-      --accent: #b98a31;
-      --accent-2: #1e78d8;
+      --accent: var(--site-accent);
+      --accent-2: var(--site-accent);
       --danger: #d23a3a;
       --success: #1d8a4b;
       --shadow: rgba(24, 33, 47, 0.12);
@@ -186,7 +186,7 @@
 
     .headline {
       margin: 0 0 8px;
-      font-family: "Lexend", sans-serif;
+      font-family: var(--siteFontHeading);
       font-weight: 600;
       font-size: max(20px, clamp(1.5rem, 3vw, 2.6rem));
       line-height: 1.12;
@@ -198,15 +198,7 @@
     .headline .skeleton-headline { width: 92%; }
     .headline .skeleton-headline-short { width: 68%; margin-bottom: 0; }
 
-    .show-more {
-      margin-top: 8px;
-      display: inline-block;
-      color: var(--accent-2);
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.04em;
-    }
+    .seeMore { margin-top: 8px; }
 
     .article-time {
       display: inline-block;
@@ -226,7 +218,7 @@
       font-size: max(18px, clamp(1rem, 2vw, 1.2rem));
       line-height: 1.55;
       white-space: pre-wrap;
-      font-family: "Lexend", Arial, sans-serif;
+      font-family: var(--siteFontBody);
       overflow-wrap: anywhere;
     }
     .article-copy > p { max-width: 100%; margin: 0; color: inherit; font: inherit; line-height: inherit; }
@@ -271,7 +263,7 @@
     .media-stage.has-media .headline { color: #fff; font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.95); }
     .media-stage.has-media .article-time { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
     .media-stage.has-media .icon-btn { color: #fff; }
-    .media-stage.has-media .show-more { color: #9be8ff; }
+    .media-stage.has-media .seeMore { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
 
     html.light-mode .headline { color: var(--text) !important; }
     html.light-mode .media-stage.has-media::after {
@@ -296,8 +288,7 @@
       background: rgba(255,255,255,0.82);
       box-shadow: 0 3px 14px rgba(24,33,47,0.14);
     }
-    html.light-mode .media-stage.has-media .show-more {
-      color: var(--accent-2);
+    html.light-mode .media-stage.has-media .seeMore {
       text-shadow: 0 1px 4px rgba(255,255,255,0.9);
     }
 
@@ -307,7 +298,7 @@
       margin: 0;
       padding: 2px;
       font-size: max(16px, 0.8rem);
-      font-family: "Lexend", sans-serif;
+      font-family: var(--siteFontHeading);
       letter-spacing: 0.1em;
       color: var(--text);
     }
@@ -542,8 +533,8 @@
       --border: rgb(81 60 0 / 24%);
       --text: #211800;
       --muted: #574518;
-      --accent: #705200;
-      --accent-2: #164c85;
+      --accent: var(--site-accent);
+      --accent-2: var(--site-accent);
     }
     html.user-background-yellow body {
       background: linear-gradient(135deg, #ffe600, #ffd000 48%, #ffad00);
@@ -573,8 +564,8 @@
       --border: rgb(81 60 0 / 20%);
       --text: #211800;
       --muted: #574518;
-      --accent: #705200;
-      --accent-2: #164c85;
+      --accent: var(--site-accent);
+      --accent-2: var(--site-accent);
     }
     html.light-mode.user-background-yellow body {
       background: linear-gradient(135deg, #fff8a8, #ffed75 48%, #ffd36a);
@@ -672,7 +663,7 @@
             <span class="skeleton skeleton-headline"></span>
             <span class="skeleton skeleton-headline-short"></span>
           </h1>
-          <span class="show-more" id="showMore" style="display:none;">See more</span>
+          <span class="seeMore" id="showMore" style="display:none;">see more</span>
         </div>
       </div>
       <div class="article-copy" id="articleBody"></div>

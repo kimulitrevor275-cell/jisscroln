@@ -76,13 +76,16 @@
   }
 
   function appendCover(container, media, className, placeholderClass, placeholderText) {
+    var classPrefix = className.replace(/[A-Z]/g, function (letter) {
+      return "-" + letter.toLowerCase();
+    });
     var wrap = document.createElement("span");
-    wrap.className = className + "MediaWrap";
+    wrap.className = classPrefix + "-media-wrap";
 
     function showPlaceholder(element) {
-      var backdrop = wrap.querySelector("." + className + "Backdrop");
+      var backdrop = wrap.querySelector("." + classPrefix + "-backdrop");
       if (backdrop) backdrop.remove();
-      var mark = wrap.querySelector("." + className + "CoverMark");
+      var mark = wrap.querySelector("." + classPrefix + "-cover-mark");
       if (mark) mark.remove();
       element.replaceWith(createCoverPlaceholder(placeholderClass, placeholderText));
     }
@@ -104,7 +107,7 @@
         backdrop.alt = "";
         backdrop.setAttribute("aria-hidden", "true");
       }
-      backdrop.className = className + "Backdrop";
+      backdrop.className = classPrefix + "-backdrop";
       backdrop.src = url;
       backdrop.addEventListener("error", function () {
         if (type === "video" && posterUrl && backdrop.src !== posterUrl) {
@@ -126,7 +129,7 @@
 
     function addCoverMark() {
       var mark = document.createElement("img");
-      mark.className = className + "CoverMark";
+      mark.className = classPrefix + "-cover-mark";
       mark.src = "/pics/logog.svg";
       mark.alt = "";
       mark.setAttribute("aria-hidden", "true");
@@ -139,7 +142,7 @@
         if (videoUrl) {
           var posterUrl = media.poster ? safeImageUrl(media.poster) : "";
           var video = document.createElement("video");
-          video.className = className + "Video";
+          video.className = classPrefix + "-video";
           video.src = videoUrl;
           video.muted = true;
           video.autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -153,7 +156,7 @@
               var posterUrl = safeImageUrl(media.poster);
               if (posterUrl) {
                 var poster = document.createElement("img");
-                poster.className = className + "Image";
+                poster.className = classPrefix + "-image";
                 poster.src = posterUrl;
                 poster.alt = "";
                 poster.loading = "lazy";
@@ -174,7 +177,7 @@
         var imageUrl = safeImageUrl(media.url);
         if (imageUrl) {
           var image = document.createElement("img");
-          image.className = className + "Image";
+          image.className = classPrefix + "-image";
           image.src = imageUrl;
           image.alt = "";
           image.loading = "lazy";
@@ -194,7 +197,44 @@
     container.appendChild(wrap);
   }
 
-  function resultCard(page, media, categoryText, titleText) {
+  function appendHighlightedText(container, text, query) {
+    var terms = String(query || "").trim().split(/\s+/).filter(Boolean);
+    if (!terms.length) {
+      container.textContent = text;
+      return;
+    }
+
+    var pattern = new RegExp(
+      terms
+        .sort(function (first, second) {
+          return second.length - first.length;
+        })
+        .map(function (term) {
+          return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        })
+        .join("|"),
+      "giu",
+    );
+    var lastIndex = 0;
+    var match;
+
+    while ((match = pattern.exec(text))) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      var highlighted = document.createElement("mark");
+      highlighted.className = "search-highlight";
+      highlighted.textContent = match[0];
+      container.appendChild(highlighted);
+      lastIndex = pattern.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  function resultCard(page, media, categoryText, titleText, query) {
     var link = document.createElement("a");
     link.className = "search-result-card";
     link.href = page;
@@ -214,7 +254,7 @@
     category.textContent = categoryText;
     var title = document.createElement("span");
     title.className = "search-result-title";
-    title.textContent = titleText;
+    appendHighlightedText(title, titleText, query);
     copy.append(category, title);
     link.appendChild(copy);
     return link;
@@ -421,6 +461,7 @@
             articleCover(article),
             displayCategory,
             String(article.headline || "Untitled article"),
+            query,
           );
         });
 
@@ -430,6 +471,7 @@
             story.img ? { type: "image", url: story.img } : null,
             String(story.cat || "Story"),
             String(story.title || "Untitled story"),
+            query,
           );
         });
 
@@ -440,6 +482,7 @@
             song.rank ? "#" + String(song.rank) : "Song",
             [song.name, song.artist].filter(Boolean).map(String).join(" — ") ||
               "Untitled song",
+            query,
           );
         });
 

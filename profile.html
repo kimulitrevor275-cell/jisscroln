@@ -10,7 +10,7 @@
   <script src="/global.js"></script>
   <meta name="theme-color" content="#000000">
   <style>
-    body { margin-top: 30px; background: #000; color: #fff; font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #000; color: #fff; font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
     #jis-search-icon { display: none !important; }
     [hidden] { display: none !important; }
 
@@ -109,11 +109,21 @@
     .btn:disabled { opacity: 0.4; cursor: default; }
     .btn:focus-visible, .profile input:focus-visible, .link:focus-visible { outline: 2px solid #6fa0ff; outline-offset: 2px; }
 
-    .btn.signout { margin-top: 16px; color: #e5534b; border-color: #e5534b; }
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .btn.signout { color: #e5534b; border-color: #e5534b; }
     .btn.signout:hover:not(:disabled) { background: #e5534b; color: #fff; }
 
-    .link { padding: 6px 4px; color: #8a8a8a; font: inherit; font-size: 18px; text-decoration: underline; background: none; border: none; cursor: pointer; }
-    .link:hover { color: #fff; }
+    .link { padding: 6px 4px; color: var(--site-accent); font: inherit; font-size: 18px; text-decoration: underline; background: none; border: none; cursor: pointer; }
+    .link:hover { color: var(--site-accent-hover); }
 
     .msg { min-height: 18px; margin: 8px 0 0 !important; font-size: 16px !important; color: #e07070 !important; }
 
@@ -143,15 +153,25 @@
     html.light-mode .profile input:focus { border-color: #555; }
     html.light-mode .btn { color: #222; border-color: #555; }
     html.light-mode .btn:hover:not(:disabled) { background: #222; color: #fff; }
-    html.light-mode .link { color: #555; }
-    html.light-mode .link:hover { color: #111; }
+    html.light-mode .link { color: var(--site-accent); }
+    html.light-mode .link:hover { color: var(--site-accent-hover); }
     html.light-mode .btn.signout { color: #e5534b; border-color: #e5534b; }
     html.light-mode .btn.signout:hover:not(:disabled) { background: #e5534b; color: #fff; }
+    html.light-mode .profile-actions { border-top-color: #ddd; }
   </style>
 </head>
 <body>
 
   <main class="profile">
+    <div class="pageTopbar">
+      <a class="pageBack" href="/" aria-label="Back to JiScroL home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        <span>Back</span>
+      </a>
+      <h1 class="pageTitle">Profile</h1>
+      <button class="pageInfo" type="button" aria-label="Show page information" aria-expanded="false" aria-controls="profileSummary">!</button>
+    </div>
+    <p class="pageSummary" id="profileSummary" hidden>Update your display name, email, and password. Sign out from the Account actions section below.</p>
     <section class="identity">
       <div class="avatar" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -159,7 +179,6 @@
       <div>
         <h3 class="name"><span id="name-text">Loading…</span><span id="name-badge"></span></h3>
         <p class="email-top" id="email-top"></p>
-        <button class="btn signout" id="signout-btn" type="button">Sign out</button>
       </div>
     </section>
 
@@ -236,6 +255,11 @@
         </div>
         <p class="msg" id="pw-msg" role="alert"></p>
       </div>
+    </section>
+
+    <section class="profile-actions" aria-label="Account actions">
+      <p class="item-label">Account actions</p>
+      <button class="btn signout" id="signout-btn" type="button">Sign out</button>
     </section>
 
   </main>

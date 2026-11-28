@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Lexend:wght@300..700&family=Outfit:wght@400..700&family=Tinos:wght@400;700&display=swap');
 .searchPage {
   --search-text: #f5f3ed;
   --search-muted: #aaa69f;
@@ -68,12 +67,53 @@ html.light-mode .searchIntro.is-searching {
   pointer-events: none;
 }
 
+.searchToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchBack {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid rgb(var(--site-accent-rgb) / 30%);
+  border-radius: 999px;
+  color: var(--search-accent);
+  font: 600 13px/1.2 var(--siteFontHeading);
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.searchBack svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.searchBack:hover {
+  border-color: var(--search-accent);
+  background: rgb(var(--site-accent-rgb) / 17%);
+  color: var(--search-accent-hover);
+}
+
+.searchBack:focus-visible {
+  outline: 2px solid var(--search-accent);
+  outline-offset: 3px;
+}
+
 .search-eyebrow,
 #forupcat {
   margin: 0;
   
   color: white;
-  font-family: 'Tinos', 'Times New Roman', Times, serif;
+  font-family: var(--siteFontHeading);
   font-weight: 700;
   font: 600 20px Outfit, sans-serif;
   letter-spacing: .16em;
@@ -96,8 +136,10 @@ html.light-mode .searchIntro.is-searching {
   position: relative;
   z-index: 1;
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  width: min(100%, 760px);
+  min-width: 0;
+  width: auto;
   min-height: 58px;
   gap: 12px;
   padding: 6px 7px 6px 18px;
@@ -584,6 +626,14 @@ html.light-mode .searchIntro.is-searching {
   -webkit-line-clamp: 3;
 }
 
+.search-highlight {
+  padding: 0 .04em;
+  border-radius: 2px;
+  background: rgb(var(--site-accent-rgb) / 30%);
+  box-shadow: inset 0 -1px 0 var(--search-accent);
+  color: inherit;
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;
@@ -702,6 +752,8 @@ html.light-mode .search-message {
 }
 
 @media (max-width: 360px) {
+  .searchToolbar { gap: 6px; }
+  .searchBack { gap: 5px; padding: 7px; }
   #site-search-form {
     gap: 6px;
     padding-right: 5px;
@@ -727,7 +779,8 @@ html.light-mode .search-message {
   .song-card,
   .song-card-video,
   .search-result-card,
-  #site-search-form button {
+  #site-search-form button,
+  .searchBack {
     transition: none;
   }
 }
@@ -750,7 +803,7 @@ html.light-mode .searchIntro {
 .searchIntro::after { display: none; }
 
 #site-search-form {
-  width: 100%;
+  width: auto;
   min-height: 48px;
   margin: 0;
   padding: 4px 5px 4px 12px;
@@ -765,7 +818,7 @@ html.light-mode .searchIntro {
 #search-results-section { margin-top: 16px; }
 .resultsHeading { margin-bottom: 6px; }
 .resultsHeading h2 {
-  font: 700 20px/1.2 'Tinos', Georgia, serif;
+  font: 600 20px/1.2 var(--siteFontHeading);
 }
 #site-search-results { gap: 18px; }
 
@@ -779,7 +832,7 @@ html.light-mode .searchIntro {
 
 .discoveryHeading a {
   color: var(--search-text);
-  font: 700 20px/1.2 'Tinos', Georgia, serif;
+  font: 600 20px/1.2 var(--siteFontHeading);
 }
 
 .featuredArticleGrid,
@@ -1058,6 +1111,7 @@ html.light-mode .discoverySkeletonCopy i {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .searchBack,
   #site-search-form,
   #site-search-form.is-loading .searchButtonIcon,
   .search-skeleton-line,

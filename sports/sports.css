@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Outfit:wght@100..900&display=swap');
-
 #sports {
   margin-top: clamp(24px, 5vw, 60px);
   margin-bottom: 60px;
@@ -17,7 +14,7 @@
   --dim: #a3a7ad;
   --muted: #777e87;
   --thead: #0f1114;
-  --accent: #729ec4;
+  --accent: var(--site-accent);
   --accent-ink: #000;
   --live: #d4777d;
   --ucl: #7f91aa;
@@ -35,7 +32,7 @@ html.light-mode {
   --muted: #777;
   --thead: #f0f0f0;
   --accent-ink: #fff;
-  --accent: #1d9cf0fe;
+  --accent: var(--site-accent);
   --live: #f4212e;
   --ucl: #1d9bf0;
   --uel: #ff7a00;
@@ -144,8 +141,8 @@ html.light-mode #status-pills { border-bottom-color: #ddd; }
 html.light-mode #status-pills .tab { color: #666; }
 html.light-mode #status-pills .tab:hover,
 html.light-mode #status-pills .tab.active { color: #111; }
-html.light-mode #status-pills .tab.active::after { background: #2438d8; }
-html.light-mode #status-pills .tab.active span { color: #2438d8; }
+html.light-mode #status-pills .tab.active::after { background: var(--site-accent); }
+html.light-mode #status-pills .tab.active span { color: var(--site-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   #status-pills .tab.has-live::before { animation: none; }

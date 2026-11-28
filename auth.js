@@ -657,7 +657,7 @@ document.addEventListener("click", function (event) {
     !card ||
     target.closest(
       "a, button, textarea, input, select, [contenteditable='true'], " +
-        ".see-more, .body-hashtag, .post-video, iframe, video, .rate-btns, .engage-panel, .article-read-link",
+        ".seeMore, .body-hashtag, .post-video, iframe, video, .rate-btns, .engage-panel, .article-read-link",
     )
   ) {
     return;
@@ -1581,12 +1581,12 @@ function toggleBody(postId, encodedBody) {
   if (!el || !btn) return;
   var full = decodeURIComponent(encodedBody);
 
-  if (btn.textContent === "See More") {
-    el.innerHTML = formatBody(full);
-    btn.textContent = "See Less";
-  } else {
+  if (btn.textContent === "see less") {
     el.innerHTML = formatBody(truncateBody(full, BODY_LIMIT)) + "...";
-    btn.textContent = "See More";
+    btn.textContent = "see more";
+  } else {
+    el.innerHTML = formatBody(full);
+    btn.textContent = "see less";
   }
 }
 
@@ -1602,7 +1602,7 @@ function renderBody(post) {
     <p class="article-body" id="body-${post.id}">
       <span id="body-text-${post.id}">${shown}</span>${
         isLong
-          ? ` <span class="see-more" id="sm-${post.id}" data-body="${encodeURIComponent(post.body)}">see more</span>`
+          ? ` <span class="seeMore" id="sm-${post.id}" data-body="${encodeURIComponent(post.body)}">see more</span>`
           : ""
       }
     </p>

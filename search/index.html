@@ -18,15 +18,19 @@
 <body>
   <main class="searchPage">
     <section class="searchIntro" aria-label="Search">
-      <form id="site-search-form" role="search">
-        <label class="visuallyHidden" for="site-search-input">Search articles, stories, and songs</label>
-        
-        <input id="site-search-input" name="q" type="search" placeholder="Search anything..." autocomplete="off" maxlength="120">
-        <button type="submit">
-          <svg class="searchButtonIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-          <span>Search</span>
-        </button>
-      </form>
+      <div class="searchToolbar">
+        <a class="searchBack" href="/" aria-label="Back to JiScroL home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span>Back</span>
+        </a>
+        <form id="site-search-form" role="search">
+          <label class="visuallyHidden" for="site-search-input">Search articles, stories, and songs</label>
+          <input id="site-search-input" name="q" type="search" placeholder="Search anything..." autocomplete="off" maxlength="120">
+          <button type="submit" aria-label="Search">
+            <svg class="searchButtonIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          </button>
+        </form>
+      </div>
       <section id="search-results-section" aria-label="Search results" hidden>
         <div class="resultsHeading">
           <h2 id="results-title">Results</h2>

@@ -50,7 +50,7 @@
       border-radius: 999px;
       background: none;
       color: var(--saved-accent);
-      font: 600 13px/1.2 'Lexend', sans-serif;
+      font: 600 13px/1.2 var(--siteFontHeading);
       text-decoration: none;
       transition: background-color .18s ease, color .18s ease, border-color .18s ease;
     }
@@ -65,21 +65,14 @@
       padding: 0 0 48px;
     }
 
-    .savedHeader {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
+    .savedWrap .pageTopbar { margin-bottom: 20px; }
 
-    .savedWrap h1 {
+    .savedWrap .pageTitle {
       display: block;
       margin: 0;
-      color: var(--saved-accent);
-      font: 700 clamp(24px, 3vw, 38px)/1.15 'Tinos', Georgia, serif;
+      font: 600 clamp(24px, 3vw, 30px)/1.2 var(--siteFontHeading);
     }
 
-    html.light-mode .savedWrap h1 { color: var(--saved-accent) !important; }
     .saved-description { margin: 8px 0 24px; color: var(--saved-muted); font-size: 14px; }
 
     .savedCard {
@@ -98,6 +91,12 @@
 
     .savedCard:hover { transform: translateY(-1px); border-color: rgb(var(--saved-accent-rgb) / 42%); }
     .savedCard img.thumb { width: 96px; height: 68px; flex: 0 0 96px; object-fit: cover; border-radius: 8px; background: var(--saved-bg); }
+    .savedMedia { position: relative; display: block; width: 96px; height: 68px; flex: 0 0 96px; overflow: hidden; border-radius: 8px; background: var(--saved-bg); }
+    .savedMedia .thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .savedMedia:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+    .savedPlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 18%); color: #fff; pointer-events: none; }
+    .savedPlay svg { width: 28px; height: 28px; fill: currentColor; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 65%)); }
+    .savedVideoPlaceholder { display: block; width: 100%; height: 100%; background: var(--saved-surface); }
     .savedCard .btnBookmark { width: 36px; height: 36px; flex: 0 0 36px; margin-right: 0; padding: 8px; }
     .savedCard .btnBookmark svg { width: 16px; height: 16px; flex: 0 0 16px; }
     .savedCard .btnBookmark:hover {  color: var(--saved-accent); }
@@ -170,6 +169,7 @@
       .savedWrap { margin-top: 20px; }
       .savedCard { gap: 10px; padding: 10px; }
       .savedCard img.thumb { width: 76px; height: 60px; flex-basis: 76px; }
+      .savedMedia { width: 76px; height: 60px; flex-basis: 76px; }
       .savedCard a.title { font-size: 14px; }
       .savedPostTime { font-size: 11px; }
       .savedSkeleton { gap: 10px; padding: 10px; }
@@ -184,13 +184,15 @@
 </head>
 <body>
   <main class="savedWrap">
-    <div class="savedHeader">
-      <a class="savedBack" href="/" aria-label="Back to JiScroL home">
+    <div class="pageTopbar">
+      <a class="savedBack pageBack" href="/" aria-label="Back to JiScroL home">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
         Back
       </a>
-      <h1>Bookmarks</h1>
+      <h1 class="pageTitle">Bookmarks</h1>
+      <button class="pageInfo" type="button" aria-label="Show page information" aria-expanded="false" aria-controls="bookmarkSummary">!</button>
     </div>
+    <p class="pageSummary" id="bookmarkSummary" hidden>Your saved articles are kept here. Select a story to read it again, or load more to find older bookmarks.</p>
     
     <div id="saved-list" aria-live="polite" aria-busy="true">
       <div class="savedLoading" role="status" aria-label="Loading bookmarks">
@@ -211,11 +213,70 @@
     var lastCreatedAt = null;
     var loadingSaved = false;
 
+    function savedMediaUrl(value) {
+      if (typeof value !== "string" || !value.trim()) return "";
+      try {
+        var url = new URL(value, window.location.origin);
+        return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+      } catch (error) {
+        return "";
+      }
+    }
+
+    function savedMediaItems(article) {
+      if (Array.isArray(article.media) && article.media.length) return article.media;
+      var items = [];
+      [["img", "img_type"], ["img2", "img2_type"]].forEach(function (pair) {
+        var url = article[pair[0]];
+        if (url) {
+          items.push({
+            type: article[pair[1]] === "video" ? "video" : "image",
+            url: url,
+          });
+        }
+      });
+      if (!article.img && article.image) items.push({ type: "image", url: article.image });
+      return items;
+    }
+
+    function videoThumbMarkup(article, title, video, posterUrl) {
+      var videoUrl = video.type === "video" ? savedMediaUrl(video.url) : "";
+      var thumbnail;
+      if (posterUrl) {
+        thumbnail = '<img class="thumb" src="' + escapeHtml(posterUrl) + '" alt="" loading="lazy">';
+      } else if (videoUrl) {
+        thumbnail = '<video class="thumb" src="' + escapeHtml(videoUrl) + '" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>';
+      } else {
+        thumbnail = '<span class="savedVideoPlaceholder" aria-hidden="true"></span>';
+      }
+      return '<a class="savedMedia" href="/comments/?post_id=' + encodeURIComponent(article.id) +
+        '" aria-label="Open bookmarked video: ' + escapeHtml(title) + '">' +
+        thumbnail +
+        '<span class="savedPlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
+        '</a>';
+    }
+
     function cardMarkup(row) {
       var a = row.articles;
       if (!a) return "";
       var title = a.headline || a.title || "Untitled";
-      var img = a.img || a.image || "";
+      var media = savedMediaItems(a);
+      var video = media.find(function (item) {
+        return item && (
+          (item.type === "video" && savedMediaUrl(item.url)) ||
+          (item.type === "embed" && savedMediaUrl(item.embedUrl))
+        );
+      });
+      var image = media.find(function (item) {
+        return item && item.type === "image" && savedMediaUrl(item.url);
+      });
+      var posterUrl = video && savedMediaUrl(video.poster);
+      var imageUrl = posterUrl || (image ? savedMediaUrl(image.url) : "");
+      var mediaMarkup = video
+        ? videoThumbMarkup(a, title, video, imageUrl)
+        : imageUrl
+          ? '<img class="thumb" src="' + escapeHtml(imageUrl) + '" alt="" loading="lazy">'
+          : "";
       var rawTime = a.time || "";
       var parsedTime = rawTime ? new Date(rawTime) : null;
       var hasDateTime = parsedTime && !Number.isNaN(parsedTime.getTime());
@@ -230,7 +291,7 @@
         : "";
       return (
         '<div class="savedCard">' +
-          (img ? '<img class="thumb" src="' + escapeHtml(img) + '" alt="">' : "") +
+          mediaMarkup +
           '<div class="savedCopy">' +
             '<a class="title" href="/comments/?post_id=' + encodeURIComponent(a.id) + '">' +
               escapeHtml(title) +
