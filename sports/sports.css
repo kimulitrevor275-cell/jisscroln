@@ -48,7 +48,7 @@ html.light-mode {
 
 .footstat-section h2,
 .standings-section h2 {
-  font-size: 16px;
+  font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
   font-weight: 600;
   padding: 0 16px;
   color: var(--text);
@@ -57,9 +57,9 @@ html.light-mode {
 /* ── Pill tabs (league + status) ────── */
 .tabs {
   display: flex;
-  gap: 8px;
+  gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   overflow-x: auto;
-  padding: 4px 10px;
+  padding: 4px clamp(7px, calc(6px + 0.313vw), 10px);
   margin-bottom: 10px;
   margin-top: 8px;
   scrollbar-width: none;
@@ -73,7 +73,7 @@ html.light-mode {
   border: 1.2px solid var(--border);
   background: transparent;
   color: var(--dim);
-  font: 400 16px "Outfit", sans-serif;
+  font: 400 clamp(14.08px, calc(13.44px + 0.2vw), 16px) "Outfit", sans-serif;
   padding: 4px;
   border-radius: 999px;
   cursor: pointer;
@@ -93,7 +93,7 @@ html.light-mode {
 #status-pills .tab {
   position: relative;
   padding: 3px 7px;
-  font: 500 13px/1.2 'Outfit', sans-serif;
+  font: 500 clamp(11.44px, calc(10.92px + 0.163vw), 13px)/1.2 'Outfit', sans-serif;
   color: var(--dim);
   background: none;
   border: none;
@@ -117,7 +117,7 @@ html.light-mode {
 /* the count: small, plain, no bubble */
 #status-pills .tab span {
   margin-left: 3px;
-  font-size: 13px;
+  font-size: clamp(11.44px, calc(10.92px + 0.163vw), 13px);
   font-weight: 500;
   color: var(--muted);
 }
@@ -169,9 +169,9 @@ html.light-mode #status-pills .tab.active span { color: var(--site-accent); }
 
 .matches-scroll {
   display: flex;
-  gap: 10px;
+  gap: clamp(7px, calc(6px + 0.313vw), 10px);
   overflow-x: auto;
-  padding: 6px 8px 8px;
+  padding: 6px clamp(5.6px, calc(4.8px + 0.25vw), 8px) clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   scroll-snap-type: x proximity;
   scroll-padding: 0 10px;
   scroll-behavior: smooth;
@@ -182,7 +182,7 @@ html.light-mode #status-pills .tab.active span { color: var(--site-accent); }
 .match-card {
   flex: 0 0 auto;
   width: clamp(180px, 52vw, 220px);
-  min-height: 104px;
+  min-height: clamp(83.2px, calc(76.267px + 2.167vw), 104px);
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -212,7 +212,7 @@ html.light-mode #status-pills .tab.active span { color: var(--site-accent); }
   border: none;
 }
 .team-name {
-  font: 600 12px "Lexend", sans-serif;
+  font: 600 clamp(10.56px, calc(10.08px + 0.15vw), 12px) "Lexend", sans-serif;
   color: var(--text);
   letter-spacing: 0.2px;
 }
@@ -222,24 +222,24 @@ html.light-mode #status-pills .tab.active span { color: var(--site-accent); }
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-width: 54px;
+  min-width: clamp(43.2px, calc(39.6px + 1.125vw), 54px);
 }
 .match-mid {
-  font-size: 16px;
+  font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.match-mid.time { font-size: 14px; color: var(--accent); }
+.match-mid.time { font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); color: var(--accent); }
 .match-date {
-  font: 400 12px "Outfit", sans-serif;
+  font: 400 clamp(10.56px, calc(10.08px + 0.15vw), 12px) "Outfit", sans-serif;
   color: var(--muted);
   white-space: nowrap;
 }
 
 .match-status {
-  font: 500 12px "Outfit", sans-serif;
+  font: 500 clamp(10.56px, calc(10.08px + 0.15vw), 12px) "Outfit", sans-serif;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   padding: 2px 7px;
@@ -280,7 +280,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 #standings-tabs .tab {
   padding: 3px 7px;
   border-width: 1px;
-  font: 400 12px/1.2 "Outfit", sans-serif;
+  font: 400 clamp(10.56px, calc(10.08px + 0.15vw), 12px)/1.2 "Outfit", sans-serif;
 }
 
 #standings-tabs .tab.active {
@@ -296,7 +296,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 #matches-tabs .tab {
   padding: 3px 7px;
   border-width: 1px;
-  font: 400 12px/1.2 "Outfit", sans-serif;
+  font: 400 clamp(10.56px, calc(10.08px + 0.15vw), 12px)/1.2 "Outfit", sans-serif;
 }
 
 #matches-tabs .tab.active {
@@ -312,8 +312,8 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 }
 
 .league-header {
-  padding: 6px 10px;
-  font: 500 15px "Outfit", sans-serif;
+  padding: 6px clamp(7px, calc(6px + 0.313vw), 10px);
+  font: 500 clamp(13.2px, calc(12.6px + 0.188vw), 15px) "Outfit", sans-serif;
   color: var(--text);
   border-bottom: 1px solid var(--border);
 }
@@ -337,7 +337,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 11px;
+  font-size: clamp(10px, calc(9.667px + 0.104vw), 11px);
 }
 
 .standings-table th,
@@ -354,7 +354,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
   position: sticky;
   top: 0;
   z-index: 3;
-  font-size: 10px;
+  font-size: clamp(10px, calc(10px + 0vw), 10px);
   font-weight: 500;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -388,7 +388,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 }
 .team-name-small {
   color: var(--text);
-  font: 500 11px "Lexend", sans-serif;
+  font: 500 clamp(10px, calc(9.667px + 0.104vw), 11px) "Lexend", sans-serif;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -405,9 +405,9 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px 10px;
-  font-size: 10px;
+  gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
+  padding: 6px clamp(7px, calc(6px + 0.313vw), 10px);
+  font-size: clamp(10px, calc(10px + 0vw), 10px);
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
@@ -422,20 +422,20 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
   margin: 0;
   max-width: 100%;
   color: var(--muted);
-  font-size: 14px;
-  padding: 10px 14px;
+  font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px);
+  padding: clamp(7px, calc(6px + 0.313vw), 10px) clamp(9.8px, calc(8.4px + 0.438vw), 14px);
 }
 
 
 @media (min-width: 768px) {
-  .match-card { width: 220px; }
-  .tab { font-size: 15px; }
+  .match-card { width: clamp(176px, calc(161.333px + 4.583vw), 220px); }
+  .tab { font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px); }
 }
 
 .sports-news-article {
   min-width: 0;
   margin: 0 0 16px;
-  padding: 12px 4px 16px;
+  padding: clamp(8.4px, calc(7.2px + 0.375vw), 12px) 4px clamp(11.2px, calc(9.6px + 0.5vw), 16px);
   border-bottom: 1px solid var(--border);
   color: var(--text);
 }
@@ -456,7 +456,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
   max-width: 720px;
   margin: 6px 0;
   color: var(--dim);
-  font: 400 15px/1.5 "Lexend", Arial, sans-serif;
+  font: 400 clamp(13.2px, calc(12.6px + 0.188vw), 15px)/1.5 "Lexend", Arial, sans-serif;
 }
 
 .sports-news-source {
@@ -468,7 +468,7 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
   background: rgb(255 255 255 / 6%);
   color: var(--muted);
   opacity: .9;
-  font: 400 13px/1.4 "Lexend", Arial, sans-serif;
+  font: 400 clamp(11.44px, calc(10.92px + 0.163vw), 13px)/1.4 "Lexend", Arial, sans-serif;
 }
 
 .sports-news-source a {
@@ -478,5 +478,5 @@ html.light-mode .match-status { background: rgba(0, 0, 0, 0.06); }
 }
 
 @media (max-width: 520px) {
-  .sports-news-summary { font-size: 15px; }
+  .sports-news-summary { font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px); }
 }

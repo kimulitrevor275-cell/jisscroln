@@ -54,7 +54,7 @@
       font-family: Outfit, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 25px;
+      font-size: clamp(22px, calc(21px + 0.313vw), 25px);
     }
 
     body { min-height: 100vh; padding: 0 16px 120px; }
@@ -204,13 +204,13 @@
       display: inline-block;
       margin: 6px 0 0;
       color: var(--muted);
-      font-size: 16px;
+      font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
       font-weight: 500;
       line-height: 1.25;
       letter-spacing: 0.02em;
     }
     .article-time a { color: var(--accent-2); }
-    .article-time .skeleton-time { display: block; width: 220px; height: 30px; margin-top: 0; }
+    .article-time .skeleton-time { display: block; width: clamp(176px, calc(161.333px + 4.583vw), 220px); height: 30px; margin-top: 0; }
 
     .article-copy {
       margin: 14px 0 0;
@@ -231,21 +231,21 @@
       text-underline-offset: 3px;
     }
 
-    .article-ratings { display: flex; align-items: center; gap: 10px; margin-top: 12px; width: 100%; }
+    .article-ratings { display: flex; align-items: center; gap: clamp(7px, calc(6px + 0.313vw), 10px); margin-top: 12px; width: 100%; }
 
     .article-vote {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-width: 58px;
-      min-height: 48px;
-      padding: 4px 8px;
+      min-width: clamp(46.4px, calc(42.533px + 1.208vw), 58px);
+      min-height: clamp(38.4px, calc(35.2px + 1vw), 48px);
+      padding: 4px clamp(5.6px, calc(4.8px + 0.25vw), 8px);
       border: 0;
       border-radius: 8px;
       background: transparent;
       color: var(--text);
-      font-size: 20px;
+      font-size: clamp(17.6px, calc(16.8px + 0.25vw), 20px);
       cursor: pointer;
     }
     .article-vote:hover, .article-vote:focus-visible { background: var(--panel-2); }
@@ -255,7 +255,7 @@
     .article-vote.voted-bad { color: #e07070; }
     .article-vote img { width: 38px; height: 38px; object-fit: contain; margin: 0; border: 0; border-radius: 0; }
 
-    .article-rate-bar { display: flex; flex: 1; min-width: 60px; height: 7px; overflow: hidden; border-radius: 5px; background: #333; }
+    .article-rate-bar { display: flex; flex: 1; min-width: clamp(48px, calc(44px + 1.25vw), 60px); height: 7px; overflow: hidden; border-radius: 5px; background: #333; }
     .article-rate-good { height: 100%; background: #6ec98a; }
     .article-rate-bad { height: 100%; background: #e07070; }
 
@@ -313,8 +313,8 @@
       padding: 12px 0;
       box-shadow: none;
     }
-    .opinion-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
-    .opinion-user { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--text); font-size: 15px; min-width: 0; }
+    .opinion-head { display: flex; align-items: center; justify-content: space-between; gap: clamp(7px, calc(6px + 0.313vw), 10px); margin-bottom: 5px; }
+    .opinion-user { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--text); font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px); min-width: 0; }
     .opinion-user > span:not(.opinion-avatar) { overflow-wrap: anywhere; }
     .opinion-avatar {
       display: grid;
@@ -337,18 +337,18 @@
       box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), 0 2px 8px rgba(24,33,47,0.1);
     }
     .signature-badge { width: 15px; height: 15px; flex: 0 0 15px; vertical-align: middle; }
-    .opinion-time { display: block; flex: 0 1 auto; margin: 0; color: var(--muted); font-size: 12px; white-space: nowrap; text-align: right; }
+    .opinion-time { display: block; flex: 0 1 auto; margin: 0; color: var(--muted); font-size: clamp(10.56px, calc(10.08px + 0.15vw), 12px); white-space: nowrap; text-align: right; }
     .opinion-content { min-width: 0; margin-left: 34px; }
-    .opinion-text { color: var(--text); font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .opinion-text { color: var(--text); font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-    .opinion-media { margin-top: 10px; display: grid; gap: 8px; }
+    .opinion-media { margin-top: 10px; display: grid; gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px); }
     .opinion-media iframe, .opinion-media video { width: 100%; max-height: 220px; border: 0; border-radius: 10px; background: #000; display: block; }
     .opinion-media .comments-feed-video, .opinion-media .comments-feed-embed { height: auto; aspect-ratio: 16 / 9; max-height: 220px; }
 
-    .empty { padding: 18px 16px 0; color: var(--muted); font-size: 25px; }
-    .empty-state { display: grid; justify-items: center; gap: 10px; max-width: 420px; margin: 0 auto; padding: 36px 16px; text-align: center; font-size: 15px; line-height: 1.5; }
-    .empty-state svg { width: 64px; height: 64px; padding: 15px; border-radius: 50%; background: var(--panel-2); fill: none; stroke: var(--accent-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .empty-state-title { color: var(--text); font-size: 17px; font-weight: 600; }
+    .empty { padding: 18px 16px 0; color: var(--muted); font-size: clamp(22px, calc(21px + 0.313vw), 25px); }
+    .empty-state { display: grid; justify-items: center; gap: clamp(7px, calc(6px + 0.313vw), 10px); max-width: 420px; margin: 0 auto; padding: clamp(25.2px, calc(21.6px + 1.125vw), 36px) clamp(11.2px, calc(9.6px + 0.5vw), 16px); text-align: center; font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px); line-height: 1.5; }
+    .empty-state svg { width: clamp(51.2px, calc(46.933px + 1.333vw), 64px); height: clamp(51.2px, calc(46.933px + 1.333vw), 64px); padding: clamp(10.5px, calc(9px + 0.469vw), 15px); border-radius: 50%; background: var(--panel-2); fill: none; stroke: var(--accent-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .empty-state-title { color: var(--text); font-size: clamp(14.96px, calc(14.28px + 0.212vw), 17px); font-weight: 600; }
     .empty-state > span { color: var(--muted); }
 
     .composer {
@@ -362,22 +362,22 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
     }
     .composer textarea {
       flex: 1 1 auto;
       width: auto;
       min-width: 0;
-      height: 48px;
-      min-height: 48px;
+      height: clamp(38.4px, calc(35.2px + 1vw), 48px);
+      min-height: clamp(38.4px, calc(35.2px + 1vw), 48px);
       resize: none;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--muted);
       border-radius: 6px;
       outline: none;
-      padding: 11px 15px;
-      font-size: 15px;
+      padding: clamp(7.7px, calc(6.6px + 0.344vw), 11px) clamp(10.5px, calc(9px + 0.469vw), 15px);
+      font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px);
       line-height: 1.5;
       overflow-y: auto;
     }
@@ -385,14 +385,14 @@
     .composer textarea:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(118, 222, 248, 0.12); }
 
     .composer-row { display: grid; justify-items: end; gap: 5px; flex: 0 0 auto; }
-    .char-count {display: none; color: var(--muted); font-size: 14px; }
+    .char-count {display: none; color: var(--muted); font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
 
     .post-btn {
       display: grid;
       place-items: center;
-      width: 50px;
-      min-width: 50px;
-      height: 48px;
+      width: clamp(40px, calc(36.667px + 1.042vw), 50px);
+      min-width: clamp(40px, calc(36.667px + 1.042vw), 50px);
+      height: clamp(38.4px, calc(35.2px + 1vw), 48px);
       padding: 0;
       border: 1px solid var(--border);
       border-radius: 50%;
@@ -412,16 +412,16 @@
       .post-btn, .post-btn.is-posting .posting-spinner { transition: none; animation-duration: 1.8s; }
     }
 
-    .status { min-height: 18px; padding: 0 0 8px; font-size: 20px; color: var(--muted); }
+    .status { min-height: 18px; padding: 0 0 8px; font-size: clamp(17.6px, calc(16.8px + 0.25vw), 20px); color: var(--muted); }
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
 
     @media (max-width: 680px) {
       body { padding: 0 10px 120px; }
       .heading-actions { left: 10px; right: 10px; }
-      .composer { left: 10px; right: 10px; gap: 8px; }
-      .composer textarea { height: 46px; min-height: 46px; padding: 10px 14px; font-size: 14px; }
-      .post-btn { width: 46px; min-width: 46px; height: 46px; }
+      .composer { left: 10px; right: 10px; gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px); }
+      .composer textarea { height: clamp(36.8px, calc(33.733px + 0.958vw), 46px); min-height: clamp(36.8px, calc(33.733px + 0.958vw), 46px); padding: clamp(7px, calc(6px + 0.313vw), 10px) clamp(9.8px, calc(8.4px + 0.438vw), 14px); font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
+      .post-btn { width: clamp(36.8px, calc(33.733px + 0.958vw), 46px); min-width: clamp(36.8px, calc(33.733px + 0.958vw), 46px); height: clamp(36.8px, calc(33.733px + 0.958vw), 46px); }
       .media-stage { margin-left: -10px; margin-right: -10px; }
       .feed-media.media-fill,
       .media-stage.has-media::after {
@@ -430,35 +430,35 @@
       }
       .media-stage.has-media .article-overlay { left: 10px; right: 10px; bottom: 24px; }
       .opinions-list { padding: 0 4px 8px; }
-      .opinion-card { padding: 12px; }
+      .opinion-card { padding: clamp(8.4px, calc(7.2px + 0.375vw), 12px); }
       .opinion-head { align-items: center; gap: 6px; }
       .opinion-user { max-width: 100%; overflow-wrap: anywhere; }
-      .opinion-time { white-space: normal; overflow-wrap: anywhere; font-size: 11px; }
+      .opinion-time { white-space: normal; overflow-wrap: anywhere; font-size: clamp(10px, calc(9.667px + 0.104vw), 11px); }
       .article-copy, .opinion-text { font-size: clamp(16px, 4vw, 18px); }
-      .opinion-text { font-size: 14px; }
+      .opinion-text { font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
       .headline { font-size: clamp(20px, 5vw, 26px); }
       .article-ratings { gap: 4px; padding: 2px; }
-      .article-vote { min-width: 54px; gap: 2px; padding: 4px; }
+      .article-vote { min-width: clamp(43.2px, calc(39.6px + 1.125vw), 54px); gap: 2px; padding: 4px; }
       .article-vote img { width: 32px; height: 32px; }
       .article-rate-bar { min-width: auto; }
     }
 
     html.user-background-aurora .article-heading:not(.has-media) .article-overlay {
-      padding: 14px;
+      padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       border-left: 3px solid #70dac0;
       border-radius: 0 12px 12px 0;
       background: linear-gradient(110deg, #102a2a, #101522 58%, #24142b);
       box-shadow: 0 8px 24px rgba(3, 12, 16, 0.2);
     }
     html.user-background-ocean .article-heading:not(.has-media) .article-overlay {
-      padding: 14px;
+      padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       border-left: 3px solid #64cae1;
       border-radius: 0 12px 12px 0;
       background: linear-gradient(110deg, #071b2c, #0e3244 58%, #081927);
       box-shadow: 0 8px 24px rgba(3, 12, 16, 0.2);
     }
     html.user-background-sunset .article-heading:not(.has-media) .article-overlay {
-      padding: 14px;
+      padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       border-left: 3px solid #e5a680;
       border-radius: 0 12px 12px 0;
       background: linear-gradient(110deg, #2a1710, #321c2d 58%, #161b2e);
@@ -547,7 +547,7 @@
       border-radius: 12px 12px 0 0;
     }
     html.user-background-yellow .article-heading:not(.has-media) .article-overlay {
-      padding: 14px;
+      padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       border-left: 3px solid #705200;
       border-radius: 0 12px 12px 0;
       background: rgb(255 255 255 / 90%);
@@ -608,7 +608,7 @@
       border-bottom-color: rgb(190 240 255 / 24%);
     }
     html.user-background-crystal .article-heading:not(.has-media) .article-overlay {
-      padding: 14px;
+      padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       border-left: 3px solid rgb(190 240 255 / 65%);
       border-radius: 0 12px 12px 0;
       background: rgb(5 25 37 / 88%);

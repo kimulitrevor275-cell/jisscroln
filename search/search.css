@@ -27,7 +27,7 @@ html.light-mode .searchPage {
 .searchIntro {
   position: relative;
   overflow: hidden;
-  padding: 8px;
+  padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   border: 1px solid rgba(29, 155, 240, .3);
   border-radius: 18px;
   background:
@@ -59,8 +59,8 @@ html.light-mode .searchIntro.is-searching {
   position: absolute;
   right: -32px;
   bottom: -110px;
-  width: 300px;
-  height: 300px;
+  width: clamp(240px, calc(220px + 6.25vw), 300px);
+  height: clamp(240px, calc(220px + 6.25vw), 300px);
   border: 1px solid rgba(29, 155, 240, .12);
   border-radius: 50%;
   content: "";
@@ -70,7 +70,7 @@ html.light-mode .searchIntro.is-searching {
 .searchToolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(7px, calc(6px + 0.313vw), 10px);
 }
 
 .searchBack {
@@ -78,11 +78,11 @@ html.light-mode .searchIntro.is-searching {
   flex: 0 0 auto;
   align-items: center;
   gap: 7px;
-  padding: 8px;
+  padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   border: 1px solid rgb(var(--site-accent-rgb) / 30%);
   border-radius: 999px;
   color: var(--search-accent);
-  font: 600 13px/1.2 var(--siteFontHeading);
+  font: 600 clamp(11.44px, calc(10.92px + 0.163vw), 13px)/1.2 var(--siteFontHeading);
   text-decoration: none;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
@@ -115,7 +115,7 @@ html.light-mode .searchIntro.is-searching {
   color: white;
   font-family: var(--siteFontHeading);
   font-weight: 700;
-  font: 600 20px Outfit, sans-serif;
+  font: 600 clamp(17.6px, calc(16.8px + 0.25vw), 20px) Outfit, sans-serif;
   letter-spacing: .16em;
 }
 
@@ -140,9 +140,9 @@ html.light-mode .searchIntro.is-searching {
   align-items: center;
   min-width: 0;
   width: auto;
-  min-height: 58px;
-  gap: 12px;
-  padding: 6px 7px 6px 18px;
+  min-height: clamp(46.4px, calc(42.533px + 1.208vw), 58px);
+  gap: clamp(8.4px, calc(7.2px + 0.375vw), 12px);
+  padding: 6px 7px 6px clamp(12.6px, calc(10.8px + 0.563vw), 18px);
   border: 1px solid #47433d;
   border-radius: 12px;
   background: #0e0e0e;
@@ -186,14 +186,14 @@ html.light-mode .searchIntro.is-searching {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  gap: 10px;
+  min-height: clamp(36px, calc(33.333px + 0.833vw), 44px);
+  gap: clamp(7px, calc(6px + 0.313vw), 10px);
   padding: 0 20px;
   border: 0;
   border-radius: 8px;
   background: var(--search-accent);
   color: #17130d;
-  font: 600 17px Outfit, sans-serif;
+  font: 600 clamp(14.96px, calc(14.28px + 0.212vw), 17px) Outfit, sans-serif;
   cursor: pointer;
   transition: background .15s ease, transform .15s ease;
 }
@@ -215,7 +215,7 @@ html.light-mode .searchIntro.is-searching {
 .search-hint {
   margin: 12px 0 0;
   color: #eae9e7;
-  font: 400 20px Outfit, sans-serif;
+  font: 400 clamp(17.6px, calc(16.8px + 0.25vw), 20px) Outfit, sans-serif;
 }
 
 #search-discovery {
@@ -237,12 +237,12 @@ html.light-mode .searchIntro.is-searching {
 .discoveryHeading a {
   flex: 1 0 auto;
   color: var(--search-accent);
-  font: 500 23px times, sans-serif;
+  font: 500 clamp(20.24px, calc(19.32px + 0.287vw), 23px) times, sans-serif;
   text-decoration: none;
 }
 
 .discoveryHeading a span {
-  font-size: 18px;
+  font-size: clamp(15.84px, calc(15.12px + 0.225vw), 18px);
 }
 
 .discoveryHeading a:hover {
@@ -252,7 +252,7 @@ html.light-mode .searchIntro.is-searching {
 .featuredArticleGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(14px, calc(12px + 0.625vw), 20px);
 }
 
 .discovery-card {
@@ -341,7 +341,7 @@ html.light-mode .searchIntro.is-searching {
   background:
     radial-gradient(ellipse at 78% 18%, rgba(85, 183, 255, .58), transparent 42%),
     linear-gradient(135deg, #145488 0%, #123654 48%, #081522 100%);
-  font: 600 12px Outfit, sans-serif;
+  font: 600 clamp(10.56px, calc(10.08px + 0.15vw), 12px) Outfit, sans-serif;
   letter-spacing: .2em;
   text-align: center;
 }
@@ -367,7 +367,7 @@ html.light-mode .searchIntro.is-searching {
   bottom: 12px;
   color: rgb(255 255 255 / 65%);
   content: "JiScroL";
-  font: 600 16px roboto, sans-serif;
+  font: 600 clamp(14.08px, calc(13.44px + 0.2vw), 16px) roboto, sans-serif;
   letter-spacing: 0;
   pointer-events: none;
 }
@@ -382,14 +382,14 @@ html.light-mode .searchIntro.is-searching {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px;
+  padding: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
 }
 
 .discovery-card-category,
 .song-card-rank {
   margin: 0 0 7px;
   color: var(--search-accent);
-  font: 600 10px Outfit, sans-serif;
+  font: 600 clamp(10px, calc(10px + 0vw), 10px) Outfit, sans-serif;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -399,7 +399,7 @@ html.light-mode .searchIntro.is-searching {
   overflow: hidden;
   margin: 0;
   color: var(--search-text);
-  font: 500 20px/1.4 Outfit, sans-serif;
+  font: 500 clamp(17.6px, calc(16.8px + 0.25vw), 20px)/1.4 Outfit, sans-serif;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -407,7 +407,7 @@ html.light-mode .searchIntro.is-searching {
 .featuredSongGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(14px, calc(12px + 0.625vw), 20px);
 }
 
 .song-card {
@@ -453,7 +453,7 @@ html.light-mode .searchIntro.is-searching {
 .song-card-art-placeholder {
   position: relative;
   color: var(--search-accent);
-  font-size: 24px;
+  font-size: clamp(21.12px, calc(20.16px + 0.3vw), 24px);
   background:
     radial-gradient(ellipse at 78% 18%, rgba(85, 183, 255, .58), transparent 42%),
     linear-gradient(135deg, #145488 0%, #123654 48%, #081522 100%);
@@ -461,7 +461,7 @@ html.light-mode .searchIntro.is-searching {
 
 .song-card-copy {
   min-width: 0;
-  padding: 16px;
+  padding: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
 }
 
 .song-card-rank {
@@ -479,14 +479,14 @@ html.light-mode .searchIntro.is-searching {
 
 .song-card-title {
   color: var(--search-text);
-  font: 500 25px/1.35 Outfit, sans-serif;
+  font: 500 clamp(22px, calc(21px + 0.313vw), 25px)/1.35 Outfit, sans-serif;
 }
 
 .song-card-artist {
   margin-top: 3px;
   color: var(--search-muted);
   font-family: inherit;
-  font-size: 25px;
+  font-size: clamp(22px, calc(21px + 0.313vw), 25px);
   font-weight: 400;
   line-height: 1.4;
 }
@@ -494,12 +494,12 @@ html.light-mode .searchIntro.is-searching {
 .discovery-message {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 22px;
+  padding: clamp(15.4px, calc(13.2px + 0.688vw), 22px);
   border: 1px dashed #393632;
   border-radius: 12px;
   color: var(--search-muted);
   font-family: inherit;
-  font-size: 25px;
+  font-size: clamp(22px, calc(21px + 0.313vw), 25px);
   font-weight: 400;
   line-height: 1.4;
 }
@@ -515,18 +515,18 @@ html.light-mode .searchIntro.is-searching {
 
 #site-search-results {
   display: grid;
-  gap: 26px;
+  gap: clamp(18.2px, calc(15.6px + 0.813vw), 26px);
 }
 
 .search-message {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 22px;
+  padding: clamp(15.4px, calc(13.2px + 0.688vw), 22px);
   border: 1px dashed #393632;
   border-radius: 12px;
   color: var(--search-muted);
   font-family: inherit;
-  font-size: 25px;
+  font-size: clamp(22px, calc(21px + 0.313vw), 25px);
   font-weight: 400;
   line-height: 1.4;
 }
@@ -535,7 +535,7 @@ html.light-mode .searchIntro.is-searching {
   margin: 0 0 12px;
   color: var(--search-accent);
   font-family: inherit;
-  font-size: 17px;
+  font-size: clamp(14.96px, calc(14.28px + 0.212vw), 17px);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: .1em;
@@ -545,7 +545,7 @@ html.light-mode .searchIntro.is-searching {
 .search-result-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
 }
 
 .search-result-card {
@@ -592,7 +592,7 @@ html.light-mode .searchIntro.is-searching {
 .search-result-image-placeholder {
   position: relative;
   color: var(--search-accent);
-  font-size: 25px;
+  font-size: clamp(22px, calc(21px + 0.313vw), 25px);
   background:
     radial-gradient(ellipse at 78% 18%, rgba(85, 183, 255, .58), transparent 42%),
     linear-gradient(135deg, #145488 0%, #123654 48%, #081522 100%);
@@ -600,7 +600,7 @@ html.light-mode .searchIntro.is-searching {
 
 .search-result-copy {
   min-width: 0;
-  padding: 16px;
+  padding: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
 }
 
 .search-result-category {
@@ -608,7 +608,7 @@ html.light-mode .searchIntro.is-searching {
   margin-bottom: 4px;
   color: var(--search-accent);
   font-family: inherit;
-  font-size: 16px;
+  font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: .08em;
@@ -620,7 +620,7 @@ html.light-mode .searchIntro.is-searching {
   display: -webkit-box;
   overflow: hidden;
   color: var(--search-text);
-  font: 500 22px/1.4 Outfit, sans-serif;
+  font: 500 clamp(19.36px, calc(18.48px + 0.275vw), 22px)/1.4 Outfit, sans-serif;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -710,7 +710,7 @@ html.light-mode .search-message {
   }
 
   .searchIntro {
-    padding: 24px 18px;
+    padding: clamp(16.8px, calc(14.4px + 0.75vw), 24px) clamp(12.6px, calc(10.8px + 0.563vw), 18px);
     border-radius: 14px;
   }
 
@@ -719,8 +719,8 @@ html.light-mode .search-message {
   }
 
   #site-search-form {
-    min-height: 54px;
-    gap: 8px;
+    min-height: clamp(43.2px, calc(39.6px + 1.125vw), 54px);
+    gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
     padding-left: 8px;
   }
 
@@ -736,7 +736,7 @@ html.light-mode .search-message {
   }
 
   .discovery-card-copy {
-    padding: 8px;
+    padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   }
 
   .featuredSongGrid,
@@ -747,7 +747,7 @@ html.light-mode .search-message {
   .featuredArticleGrid,
   .featuredSongGrid,
   .search-result-grid {
-    gap: 14px;
+    gap: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
   }
 }
 
@@ -768,7 +768,7 @@ html.light-mode .search-message {
   .discovery-card-copy,
   .search-result-copy,
   .song-card-copy {
-    padding: 14px;
+    padding: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
   }
 }
 
@@ -804,26 +804,26 @@ html.light-mode .searchIntro {
 
 #site-search-form {
   width: auto;
-  min-height: 48px;
+  min-height: clamp(38.4px, calc(35.2px + 1vw), 48px);
   margin: 0;
-  padding: 4px 5px 4px 12px;
-  gap: 8px;
+  padding: 4px 5px 4px clamp(8.4px, calc(7.2px + 0.375vw), 12px);
+  gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   border-radius: 8px;
   box-shadow: none;
 }
 
-#site-search-input { font-size: 16px; }
-#site-search-form button { min-height: 38px; padding: 0 14px; font-size: 14px; }
+#site-search-input { font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px); }
+#site-search-form button { min-height: 38px; padding: 0 14px; font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
 
 #search-results-section { margin-top: 16px; }
 .resultsHeading { margin-bottom: 6px; }
 .resultsHeading h2 {
-  font: 600 20px/1.2 var(--siteFontHeading);
+  font: 600 clamp(17.6px, calc(16.8px + 0.25vw), 20px)/1.2 var(--siteFontHeading);
 }
-#site-search-results { gap: 18px; }
+#site-search-results { gap: clamp(12.6px, calc(10.8px + 0.563vw), 18px); }
 
 #search-discovery {
-  gap: 22px;
+  gap: clamp(15.4px, calc(13.2px + 0.688vw), 22px);
   margin-top: 24px;
 }
 
@@ -832,7 +832,7 @@ html.light-mode .searchIntro {
 
 .discoveryHeading a {
   color: var(--search-text);
-  font: 600 20px/1.2 var(--siteFontHeading);
+  font: 600 clamp(17.6px, calc(16.8px + 0.25vw), 20px)/1.2 var(--siteFontHeading);
 }
 
 .featuredArticleGrid,
@@ -852,7 +852,7 @@ html.light-mode .searchIntro {
   display: flex;
   flex-direction: row;
   align-items: center;
-  min-height: 72px;
+  min-height: clamp(57.6px, calc(52.8px + 1.5vw), 72px);
   padding: 9px 0;
   border: 0;
   border-bottom: 1px solid var(--search-border);
@@ -867,8 +867,8 @@ html.light-mode .searchIntro {
   position: relative;
   display: block;
   flex: 0 0 84px;
-  width: 84px;
-  height: 60px;
+  width: clamp(67.2px, calc(61.6px + 1.75vw), 84px);
+  height: clamp(48px, calc(44px + 1.25vw), 60px);
   aspect-ratio: auto;
   overflow: hidden;
   border-radius: 3px;
@@ -906,7 +906,7 @@ html.light-mode .searchIntro {
   display: grid;
   place-items: center;
   color: var(--search-muted);
-  font: 600 18px Outfit, sans-serif;
+  font: 600 clamp(15.84px, calc(15.12px + 0.225vw), 18px) Outfit, sans-serif;
 }
 
 .discovery-card-copy,
@@ -925,28 +925,28 @@ html.light-mode .searchIntro {
 .song-card-rank {
   display: block;
   margin: 0 0 3px;
-  font-size: 10px;
+  font-size: clamp(10px, calc(10px + 0vw), 10px);
 }
 
 .discovery-card-title,
 .search-result-title {
   display: -webkit-box;
   margin: 0;
-  font-size: 15px;
+  font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px);
   line-height: 1.35;
   -webkit-line-clamp: 2;
 }
 
 .song-card-title {
-  font-size: 15px;
+  font-size: clamp(13.2px, calc(12.6px + 0.188vw), 15px);
   line-height: 1.35;
 }
 
-.song-card-artist { margin-top: 1px; font-size: 12px; line-height: 1.35; }
+.song-card-artist { margin-top: 1px; font-size: clamp(10.56px, calc(10.08px + 0.15vw), 12px); line-height: 1.35; }
 
 .search-result-section h3 {
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: clamp(10.56px, calc(10.08px + 0.15vw), 12px);
   letter-spacing: .06em;
 }
 
@@ -957,31 +957,31 @@ html.light-mode .searchIntro {
   border: 0;
   border-bottom: 1px solid var(--search-border);
   border-radius: 0;
-  font-size: 14px;
+  font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px);
 }
 
 @media (max-width: 520px) {
-  .searchPage { padding: 6px 8px; }
+  .searchPage { padding: 6px clamp(5.6px, calc(4.8px + 0.25vw), 8px); }
   .searchIntro { padding-top: 4px; }
-  #search-discovery { gap: 24px; margin-top: 24px; }
+  #search-discovery { gap: clamp(16.8px, calc(14.4px + 0.75vw), 24px); margin-top: 24px; }
   .featuredArticleGrid,
   .featuredSongGrid,
   .search-result-grid { gap: 0; }
   .discovery-card,
   .song-card,
-  .search-result-card { min-height: 66px; padding: 7px 0; }
+  .search-result-card { min-height: clamp(52.8px, calc(48.4px + 1.375vw), 66px); padding: 7px 0; }
   .discovery-card-media-wrap,
   .song-card-media-wrap,
   .search-result-media-wrap {
     flex-basis: 72px;
-    width: 72px;
-    height: 52px;
+    width: clamp(57.6px, calc(52.8px + 1.5vw), 72px);
+    height: clamp(41.6px, calc(38.133px + 1.083vw), 52px);
   }
 }
 
 #site-search-form {
-  min-height: 54px;
-  padding: 5px 6px 5px 15px;
+  min-height: clamp(43.2px, calc(39.6px + 1.125vw), 54px);
+  padding: 5px 6px 5px clamp(10.5px, calc(9px + 0.469vw), 15px);
   border: 1px solid #454b54;
   border-radius: 14px;
   background: linear-gradient(135deg, #171a1e, #101214);
@@ -994,11 +994,11 @@ html.light-mode .searchIntro {
   box-shadow: 0 0 0 3px rgb(var(--site-accent-rgb) / 15%), 0 8px 24px rgb(0 0 0 / 16%);
 }
 
-#site-search-input { font-size: 17px; }
+#site-search-input { font-size: clamp(14.96px, calc(14.28px + 0.212vw), 17px); }
 
 #site-search-form button {
-  min-height: 42px;
-  gap: 8px;
+  min-height: clamp(36px, calc(34px + 0.625vw), 42px);
+  gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   padding: 0 16px;
   border-radius: 10px;
   color: #07131d;
@@ -1032,8 +1032,8 @@ html.light-mode .searchIntro {
 .search-skeleton-row {
   display: grid;
   align-content: center;
-  gap: 8px;
-  min-height: 52px;
+  gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
+  min-height: clamp(41.6px, calc(38.133px + 1.083vw), 52px);
   padding: 8px 0;
   border-bottom: 1px solid var(--search-border);
 }
@@ -1058,8 +1058,8 @@ html.light-mode .searchIntro {
 .discoverySkeletonRow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 72px;
+  gap: clamp(8.4px, calc(7.2px + 0.375vw), 12px);
+  min-height: clamp(57.6px, calc(52.8px + 1.5vw), 72px);
   padding: 9px 0;
   border-bottom: 1px solid var(--search-border);
 }
@@ -1072,13 +1072,13 @@ html.light-mode .searchIntro {
 }
 .discoverySkeletonThumb {
   flex: 0 0 84px;
-  height: 60px;
+  height: clamp(48px, calc(44px + 1.25vw), 60px);
   border-radius: 3px;
 }
 .discoverySkeletonCopy {
   display: grid;
   flex: 1;
-  gap: 9px;
+  gap: clamp(6.3px, calc(5.4px + 0.281vw), 9px);
 }
 .discoverySkeletonCopy i { width: min(78%, 460px); height: 10px; border-radius: 5px; }
 .discoverySkeletonCopy i:last-child { width: min(48%, 280px); height: 8px; opacity: .75; }
@@ -1104,10 +1104,10 @@ html.light-mode .discoverySkeletonCopy i {
 }
 
 @media (max-width: 520px) {
-  #site-search-form { min-height: 50px; border-radius: 12px; }
+  #site-search-form { min-height: clamp(40px, calc(36.667px + 1.042vw), 50px); border-radius: 12px; }
   #site-search-form button { min-height: 40px; padding: 0 12px; }
-  .discoverySkeletonRow { min-height: 66px; }
-  .discoverySkeletonThumb { flex-basis: 72px; height: 52px; }
+  .discoverySkeletonRow { min-height: clamp(52.8px, calc(48.4px + 1.375vw), 66px); }
+  .discoverySkeletonThumb { flex-basis: 72px; height: clamp(41.6px, calc(38.133px + 1.083vw), 52px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

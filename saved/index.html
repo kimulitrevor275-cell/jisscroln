@@ -32,10 +32,10 @@
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 8px;
+      padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
       background: var(--saved-bg);
       color: var(--saved-text);
-      font: 16px/1.5 'Inter', Arial, sans-serif;
+      font: clamp(14.08px, calc(13.44px + 0.2vw), 16px)/1.5 'Inter', Arial, sans-serif;
     }
 
     html.light-mode body { background: var(--saved-bg); color: var(--saved-text); }
@@ -45,12 +45,12 @@
       align-items: center;
       gap: 7px;
       margin: 0;
-      padding: 8px;
+      padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
       border: 1.4px solid rgb(var(--saved-accent-rgb) / 30%);
       border-radius: 999px;
       background: none;
       color: var(--saved-accent);
-      font: 600 13px/1.2 var(--siteFontHeading);
+      font: 600 clamp(11.44px, calc(10.92px + 0.163vw), 13px)/1.2 var(--siteFontHeading);
       text-decoration: none;
       transition: background-color .18s ease, color .18s ease, border-color .18s ease;
     }
@@ -73,16 +73,16 @@
       font: 600 clamp(24px, 3vw, 30px)/1.2 var(--siteFontHeading);
     }
 
-    .saved-description { margin: 8px 0 24px; color: var(--saved-muted); font-size: 14px; }
+    .saved-description { margin: 8px 0 24px; color: var(--saved-muted); font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
 
     .savedCard {
       display: flex;
       min-width: 0;
-      min-height: 88px;
+      min-height: clamp(70.4px, calc(64.533px + 1.833vw), 88px);
       align-items: center;
-      gap: 14px;
+      gap: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
       margin: 0 0 10px;
-      padding: 16px;
+      padding: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
       border: 1px solid var(--saved-border);
       border-radius: 12px;
       background: var(--saved-surface);
@@ -90,14 +90,14 @@
     }
 
     .savedCard:hover { transform: translateY(-1px); border-color: rgb(var(--saved-accent-rgb) / 42%); }
-    .savedCard img.thumb { width: 96px; height: 68px; flex: 0 0 96px; object-fit: cover; border-radius: 8px; background: var(--saved-bg); }
-    .savedMedia { position: relative; display: block; width: 96px; height: 68px; flex: 0 0 96px; overflow: hidden; border-radius: 8px; background: var(--saved-bg); }
+    .savedCard img.thumb { width: clamp(76.8px, calc(70.4px + 2vw), 96px); height: clamp(54.4px, calc(49.867px + 1.417vw), 68px); flex: 0 0 96px; object-fit: cover; border-radius: 8px; background: var(--saved-bg); }
+    .savedMedia { position: relative; display: block; width: clamp(76.8px, calc(70.4px + 2vw), 96px); height: clamp(54.4px, calc(49.867px + 1.417vw), 68px); flex: 0 0 96px; overflow: hidden; border-radius: 8px; background: var(--saved-bg); }
     .savedMedia .thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
     .savedMedia:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
     .savedPlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 18%); color: #fff; pointer-events: none; }
     .savedPlay svg { width: 28px; height: 28px; fill: currentColor; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 65%)); }
     .savedVideoPlaceholder { display: block; width: 100%; height: 100%; background: var(--saved-surface); }
-    .savedCard .btnBookmark { width: 36px; height: 36px; flex: 0 0 36px; margin-right: 0; padding: 8px; }
+    .savedCard .btnBookmark { width: 36px; height: 36px; flex: 0 0 36px; margin-right: 0; padding: clamp(5.6px, calc(4.8px + 0.25vw), 8px); }
     .savedCard .btnBookmark svg { width: 16px; height: 16px; flex: 0 0 16px; }
     .savedCard .btnBookmark:hover {  color: var(--saved-accent); }
     .savedCard .btnBookmark.saved { 
@@ -109,22 +109,22 @@
     .savedCard a.title {
       min-width: 0;
       color: var(--saved-text);
-      font: 500 16px/1.4 'Outfit', sans-serif;
+      font: 500 clamp(14.08px, calc(13.44px + 0.2vw), 16px)/1.4 'Outfit', sans-serif;
       text-decoration: none;
     }
 
     .savedCard a.title:hover { color: var(--saved-accent); }
     .savedCopy { display: grid; flex: 1; min-width: 0; gap: 5px; }
-    .savedPostTime { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--saved-muted); font: 400 12px/1.35 'Inter', Arial, sans-serif; }
+    .savedPostTime { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--saved-muted); font: 400 clamp(10.56px, calc(10.08px + 0.15vw), 12px)/1.35 'Inter', Arial, sans-serif; }
     .savedPostTime svg { width: 13px; height: 13px; flex: 0 0 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .savedEmpty, .savedMsg { margin: 0; padding: 20px; border: 1px solid var(--saved-border); border-radius: 12px; background: var(--saved-surface); color: var(--saved-muted); }
-    .savedLoading { display: grid; gap: 10px; }
+    .savedEmpty, .savedMsg { margin: 0; padding: clamp(14px, calc(12px + 0.625vw), 20px); border: 1px solid var(--saved-border); border-radius: 12px; background: var(--saved-surface); color: var(--saved-muted); }
+    .savedLoading { display: grid; gap: clamp(7px, calc(6px + 0.313vw), 10px); }
     .savedSkeleton {
       display: flex;
-      min-height: 88px;
+      min-height: clamp(70.4px, calc(64.533px + 1.833vw), 88px);
       align-items: center;
-      gap: 14px;
-      padding: 16px;
+      gap: clamp(9.8px, calc(8.4px + 0.438vw), 14px);
+      padding: clamp(11.2px, calc(9.6px + 0.5vw), 16px);
       border: 1px solid var(--saved-border);
       border-radius: 12px;
       background: var(--saved-surface);
@@ -139,8 +139,8 @@
     html.light-mode .savedSkeletonBookmark {
       background-image: linear-gradient(90deg, rgb(0 0 0 / 5%) 25%, rgb(0 0 0 / 11%) 50%, rgb(0 0 0 / 5%) 75%);
     }
-    .savedSkeletonThumb { width: 96px; height: 68px; flex: 0 0 96px; border-radius: 8px; }
-    .savedSkeletonCopy { display: grid; flex: 1; gap: 10px; }
+    .savedSkeletonThumb { width: clamp(76.8px, calc(70.4px + 2vw), 96px); height: clamp(54.4px, calc(49.867px + 1.417vw), 68px); flex: 0 0 96px; border-radius: 8px; }
+    .savedSkeletonCopy { display: grid; flex: 1; gap: clamp(7px, calc(6px + 0.313vw), 10px); }
     .savedSkeletonLine { width: min(65%, 360px); height: 14px; border-radius: 4px; }
     .savedSkeletonLine:last-child { width: min(35%, 180px); height: 10px; }
     .savedSkeletonBookmark { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 4px; }
@@ -150,14 +150,14 @@
 
     .savedMore {
       display: block;
-      min-height: 42px;
+      min-height: clamp(36px, calc(34px + 0.625vw), 42px);
       margin: 18px 0 0;
       padding: 0 18px;
       border: 1px solid var(--saved-border);
       border-radius: 999px;
       background: var(--saved-surface);
       color: var(--saved-text);
-      font: 500 14px 'Outfit', sans-serif;
+      font: 500 clamp(12.32px, calc(11.76px + 0.175vw), 14px) 'Outfit', sans-serif;
       cursor: pointer;
     }
 
@@ -167,13 +167,13 @@
 
     @media (max-width: 520px) {
       .savedWrap { margin-top: 20px; }
-      .savedCard { gap: 10px; padding: 10px; }
-      .savedCard img.thumb { width: 76px; height: 60px; flex-basis: 76px; }
-      .savedMedia { width: 76px; height: 60px; flex-basis: 76px; }
-      .savedCard a.title { font-size: 14px; }
-      .savedPostTime { font-size: 11px; }
-      .savedSkeleton { gap: 10px; padding: 10px; }
-      .savedSkeletonThumb { width: 76px; height: 60px; flex-basis: 76px; }
+      .savedCard { gap: clamp(7px, calc(6px + 0.313vw), 10px); padding: clamp(7px, calc(6px + 0.313vw), 10px); }
+      .savedCard img.thumb { width: clamp(60.8px, calc(55.733px + 1.583vw), 76px); height: clamp(48px, calc(44px + 1.25vw), 60px); flex-basis: 76px; }
+      .savedMedia { width: clamp(60.8px, calc(55.733px + 1.583vw), 76px); height: clamp(48px, calc(44px + 1.25vw), 60px); flex-basis: 76px; }
+      .savedCard a.title { font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
+      .savedPostTime { font-size: clamp(10px, calc(9.667px + 0.104vw), 11px); }
+      .savedSkeleton { gap: clamp(7px, calc(6px + 0.313vw), 10px); padding: clamp(7px, calc(6px + 0.313vw), 10px); }
+      .savedSkeletonThumb { width: clamp(60.8px, calc(55.733px + 1.583vw), 76px); height: clamp(48px, calc(44px + 1.25vw), 60px); flex-basis: 76px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

@@ -11,6 +11,7 @@
   <title>About — JiScroL</title>
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/global.css">
+  <script src="/global.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -82,32 +83,17 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Outfit', sans-serif;
-      font-size: 16px;
+      font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
       font-weight: 300;
       line-height: 1.8;
       min-height: 100vh;
     }
 
-    .page-controls {
-      display: flex;
-width: 100%;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    #lightmode {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      cursor: pointer;
-    }
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      
       pointer-events: none;
       z-index: 0;
       opacity: 0.4;
@@ -118,66 +104,25 @@ width: 100%;
       z-index: 1;
       max-width: 100%;
       margin: 0 auto;
-      padding: 20px;
+      padding: clamp(14px, calc(12px + 0.625vw), 20px);
       padding-top: 0;
     }
 
-    .back-link {
-      display: inline-block;
-      margin-bottom: 40px;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      color: rgb(24, 23, 23);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: var(--accent); }
-
-    /* Header */
-    .page-header { margin-bottom: 48px; animation: fadeUp 0.7s ease both; }
-
-    .brand-label {
-      width: 40px;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .aboutTitle {
-      font-family: var(--siteFontHeading);
-      font-size: clamp(2rem, 7vw, 4.5rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      color: var(--siteTitleColor);
-    }
-    html.light-mode .aboutTitle { color: var(--siteTitleColor) !important; }
-    .title-line { display: block; }
-    .title-accent { font-style: italic; color: inherit; }
-
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: var(--accent);
-      margin-top: 28px;
-      opacity: 0.6;
-    }
-
+    /* Last updated */
     .updated {
-      margin-top: 16px;
-      font-size: 0.60rem;
+      margin: 20px 0 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--accent-line);
+      font-size: clamp(0.7rem, calc(0.67rem + 0.12vw), 0.8rem);
       letter-spacing: 0.06em;
-      color: rgb(198, 197, 197);
+      color: var(--muted);
+      animation: fadeUp 0.7s ease both;
     }
 
     /* Contents */
     .toc {
       margin-bottom: 56px;
-      padding: 20px 24px;
+      padding: clamp(14px, calc(12px + 0.625vw), 20px) clamp(16.8px, calc(14.4px + 0.75vw), 24px);
       background: var(--surface);
       border: 1px solid var(--accent-line);
       border-radius: 4px;
@@ -185,9 +130,9 @@ width: 100%;
     .toc .section-label { margin-bottom: 10px; }
     .toc ol {
       columns: 2;
-      column-gap: 32px;
+      column-gap: clamp(22.4px, calc(19.2px + 1vw), 32px);
       padding-left: 20px;
-      font-size: 1.05rem;
+      font-size: clamp(0.924rem, calc(0.882rem + 0.21vw), 1.05rem);
       color: var(--muted);
     }
     .toc li { margin-bottom: 4px; break-inside: avoid; }
@@ -202,7 +147,7 @@ width: 100%;
     }
 
     .section-label {
-      font-size: 20px;
+      font-size: clamp(17.6px, calc(16.8px + 0.25vw), 20px);
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -213,7 +158,7 @@ width: 100%;
 
     h2 {
       font-family: var(--siteFontHeading);
-      font-size: 2rem;
+      font-size: clamp(1.8rem, calc(1.7333rem + 0.3333vw), 2rem);
       font-weight: 400;
       color: var(--text);
       margin-bottom: 12px;
@@ -221,7 +166,7 @@ width: 100%;
     }
 
     p {
-      font-size: 1.1rem;
+      font-size: clamp(0.968rem, calc(0.924rem + 0.22vw), 1.1rem);
       color: var(--body);
       line-height: 1.85;
       margin-bottom: 12px;
@@ -230,7 +175,7 @@ width: 100%;
 
     ul.plain {
       margin: 0 0 12px 20px;
-      font-size: 1.1rem;
+      font-size: clamp(0.968rem, calc(0.924rem + 0.22vw), 1.1rem);
       color: var(--body);
       line-height: 1.85;
     }
@@ -244,9 +189,9 @@ width: 100%;
       border: 1px solid var(--accent-line);
       border-left: 3px solid var(--accent);
       border-radius: 4px;
-      padding: 28px 32px;
+      padding: clamp(19.6px, calc(16.8px + 0.875vw), 28px) clamp(22.4px, calc(19.2px + 1vw), 32px);
     }
-    .legal-block p { font-size: 0.88rem; color: var(--legal); line-height: 1.75; }
+    .legal-block p { font-size: clamp(0.85rem, calc(0.82rem + 0.18vw), 0.95rem); color: var(--legal); line-height: 1.75; }
     .legal-block p + p { margin-top: 10px; }
 
     /* Links */
@@ -262,19 +207,19 @@ width: 100%;
     .page-footer {
       margin-top: 72px;
       padding-top: 24px;
-      border-top: 1px solid rgba(91, 140, 255, 0.15);
+      border-top: 1px solid var(--accent-line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
     }
-    .copyright { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; margin: 0; }
+    .copyright { font-size: clamp(0.686rem, calc(0.6547rem + 0.1567vw), 0.78rem); color: var(--muted); letter-spacing: 0.05em; margin: 0; }
     .copyright span {
       color: var(--accent);
       font-style: italic;
       font-family: var(--siteFontHeading);
-      font-size: 0.9rem;
+      font-size: clamp(0.792rem, calc(0.756rem + 0.18vw), 0.9rem);
     }
 
     @keyframes fadeUp {
@@ -283,34 +228,37 @@ width: 100%;
     }
 
     @media (max-width: 520px) {
-      .page-wrapper { padding: 48px 20px 72px; }
-      .legal-block { padding: 20px; }
+      .page-wrapper { padding: 0 20px 72px; }
+      .legal-block { padding: clamp(14px, calc(12px + 0.625vw), 20px); }
       .toc ol { columns: 1; }
-      .page-controls { margin-bottom: 32px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .page-header, section { animation: none; }
+      .updated, section { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="page-wrapper">
 
+    <div class="pageTopbar">
+      <a class="pageBack" href="/" aria-label="Back to JiScroL home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+        <span>Back</span>
+      </a>
+      <h1 class="pageTitle">About</h1>
+      <button class="pageInfo" type="button" aria-label="Show page information" aria-expanded="false" aria-controls="aboutSummary">!</button>
+    </div>
+    <p class="pageSummary" id="aboutSummary" hidden>Learn about JiScroL, its data sources, privacy practices, terms, and contact details.</p>
 
-    <header class="page-header">
-      <h1 class="aboutTitle">
-        <span class="title-line">About This Platform</span>
-      </h1>
-      <div class="divider"></div>
-      <p class="updated">Last updated: October 2026</p>
-    </header>
+    <p class="updated">Last updated: <time datetime="2026-12">December 2026</time></p>
 
     <nav class="toc" aria-label="Contents">
       <span class="section-label">Contents</span>
       <ol>
         <li><a href="#who">Who we are</a></li>
+        <li><a href="#ownership">Ownership &amp; management</a></li>
         <li><a href="#approach">Our approach</a></li>
         <li><a href="#data-sources">External data &amp; services</a></li>
         <li><a href="#privacy">Privacy &amp; your data</a></li>
@@ -334,6 +282,12 @@ width: 100%;
       <p>Built for people who value both relevance and quality, JiScroL is designed to keep you informed and engaged without the noise. Every piece of content is selected and presented with clarity and intentionality.</p>
     </section>
 
+    <section id="ownership">
+      <span class="section-label">The Person Behind JiScroL</span>
+      <h2>Ownership &amp; Management</h2>
+      <p>JiScroL was founded by <strong>Kimui Trevor</strong>, who owns the platform and also designs, develops and runs it day to day from Kampala, Uganda. For anything related to ownership, privacy or legal matters, write to <a href="mailto:contact.jiscrol@gmail.com" class="contact-link">contact.jiscrol@gmail.com</a>.</p>
+    </section>
+
     <section id="approach">
       <span class="section-label">Our Approach</span>
       <h2>Content With Purpose</h2>
@@ -348,11 +302,12 @@ width: 100%;
       <ul class="plain">
         <li><strong>Sports data.</strong> Fixtures, scores, results and league tables come from a third-party football data provider. Scores may be delayed and are not guaranteed to be live or complete. Club names, crests and logos belong to their respective owners and are shown for identification only.</li>
         <li><strong>News.</strong> Headlines, short descriptions, images and links come from a third-party news aggregation service and the publishers behind it. Each item links back to its original source, and the publisher keeps all rights in it.</li>
-        <li><strong>Hosting &amp; infrastructure.</strong> The platform runs on third-party cloud services that host our website and servers, store our database, and may deliver and protect traffic. These providers process technical data (such as your IP address) as part of keeping the platform running.</li>
+        <li><strong>Hosting &amp; infrastructure.</strong> The platform runs on third-party cloud services that host our website and servers, store our database and handle sign-in, and may deliver and protect traffic. These providers process technical data (such as your IP address) as part of keeping the platform running.</li>
+        <li><strong>Analytics.</strong> We use Vercel Web Analytics to understand how many people visit and which pages they view. It is designed to measure traffic without tracking you across other websites.</li>
         <li><strong>Fonts.</strong> Typefaces are loaded from Google Fonts, which means your browser contacts Google's servers when a page loads.</li>
         <li><strong>Link previews.</strong> When a JiScroL link is shared on a platform such as X, Telegram or WhatsApp, that platform fetches the page title, description and image to build a preview.</li>
       </ul>
-      <p>Because of these dependencies, parts of the platform may occasionally be slow, outdated or unavailable through no fault of our own. We cache some external data to keep the platform fast and to stay within provider limits. Data you see may therefore be up to a few hours old. Data we receive is used only to operate and display the platform, and we do not use it to profile you.</p>
+      <p>Because of these dependencies, parts of the platform may occasionally be slow, outdated or unavailable through no fault of our own. We cache some external data to keep the platform fast and to stay within provider limits. Data you see may therefore be up to a few hours old. Data we receive from providers is used only to operate and display the platform, and we do not use it to profile you.</p>
     </section>
 
     <section id="privacy">
@@ -360,14 +315,14 @@ width: 100%;
       <h2>Privacy &amp; Your Data</h2>
       <p>We keep data collection to what the platform needs to work. Here is what that means in practice:</p>
       <ul class="plain">
-        <li><strong>What you give us.</strong> Ratings, votes and opinions you submit, together with the name or username shown beside them.</li>
-        <li><strong>What is collected automatically.</strong> Our hosting providers keep standard server logs, which may include your IP address, device and browser type, pages requested and timestamps. These are used for security, troubleshooting and measuring load.</li>
-        <li><strong>How we use it.</strong> To display your contributions, prevent abuse and spam, keep the platform running, and improve it.</li>
+        <li><strong>What you give us.</strong> If you create an account or sign in, we store the details you provide, such as your email address, username and a unique account ID. We also store the ratings, votes and opinions you submit, together with the name or username shown beside them.</li>
+        <li><strong>What is collected automatically.</strong> Our hosting providers keep standard server logs, which may include your IP address, device and browser type, pages requested and timestamps. Our analytics service records page views and general technical information such as browser, device type and approximate country. These are used for security, troubleshooting, and measuring traffic and load.</li>
+        <li><strong>How we use it.</strong> To run accounts and sign-in, display your contributions, prevent abuse and spam, keep the platform running, and improve it.</li>
         <li><strong>What we don't do.</strong> We do not sell your personal information.</li>
         <li><strong>Sharing.</strong> Data is shared only with the service providers that run the platform, or where the law requires it.</li>
-        <li><strong>Retention &amp; deletion.</strong> We keep contributions for as long as the platform operates or until removal is requested. To have your contributions or related data removed, email us at the address below.</li>
+        <li><strong>Retention &amp; deletion.</strong> We keep contributions and account data for as long as the platform operates or until removal is requested. To have your contributions, account or related data removed, email us at the address below.</li>
         <li><strong>Your rights.</strong> You may ask what data we hold about you, request corrections, or request deletion, in line with the Data Protection and Privacy Act, 2019 of Uganda and any other law that applies to you.</li>
-        <li><strong>Children.</strong> JiScroL is not intended for children under 13, and we do not knowingly collect their personal information.</li>
+        <li><strong>Children.</strong> JiScroL is not intended for children under 13, and we do not knowingly collect their personal information. If you are under 18, please use the platform only with the knowledge and consent of a parent or guardian.</li>
       </ul>
       <p>No online service is completely secure. We take reasonable steps to protect data, but we cannot guarantee absolute security.</p>
     </section>
@@ -375,7 +330,7 @@ width: 100%;
     <section id="storage">
       <span class="section-label">Cookies &amp; Storage</span>
       <h2>Cookies &amp; Local Storage</h2>
-      <p>JiScroL may store small pieces of information in your browser, for example your light or dark mode choice or whether you have already voted on a post, so the platform remembers you between visits. This stays on your device and you can clear it at any time through your browser settings. Third-party services such as Google Fonts and embedded media may set their own cookies under their own policies.</p>
+      <p>JiScroL may store small pieces of information in your browser, for example your light or dark mode choice, your sign-in session, or whether you have already voted on a post, so the platform remembers you between visits. This stays on your device and you can clear it at any time through your browser settings. Third-party services such as Google Fonts and embedded media may set their own cookies under their own policies.</p>
     </section>
 
     <section id="contributions">
@@ -428,7 +383,7 @@ width: 100%;
     <section id="takedowns">
       <span class="section-label">DMCA &amp; Takedowns</span>
       <h2>Rights &amp; Removal Requests</h2>
-      <p>If you are a rights holder and believe that content published on this platform infringes your intellectual property, you may submit a removal request to <a href="mailto:thejisscrol@gmail.com" class="contact-link">thejisscrol@gmail.com</a>. Please include a clear description of the content in question, its location on the platform, and evidence of your ownership or authorisation to act.</p>
+      <p>If you are a rights holder and believe that content published on this platform infringes your intellectual property, you may submit a removal request to <a href="mailto:contact.jiscrol@gmail.com" class="contact-link">contact.jiscrol@gmail.com</a>. Please include a clear description of the content in question, its location on the platform, and evidence of your ownership or authorisation to act.</p>
       <p>We take all such requests seriously and will respond in a reasonable timeframe. JiScroL respects the rights of content creators and will act promptly on valid claims.</p>
     </section>
 
@@ -442,7 +397,7 @@ width: 100%;
     <section id="contact">
       <span class="section-label">Contact</span>
       <h2>Questions or Requests</h2>
-      <p>For privacy requests, data removal, takedowns or any question about these terms, email <a href="mailto:thejisscrol@gmail.com" class="contact-link">thejisscrol@gmail.com</a>.</p>
+      <p>For privacy requests, data removal, takedowns or any question about these terms, email <a href="mailto:contact.jiscrol@gmail.com" class="contact-link">contact.jiscrol@gmail.com</a>.</p>
     </section>
 
     <footer class="page-footer">
@@ -452,7 +407,7 @@ width: 100%;
 
   </div>
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="/auth.js"></script>
 </body>
 </html>
