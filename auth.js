@@ -17,7 +17,7 @@ function onReady(fn) {
 var LIGHT_MODE_STORAGE_KEY = "jisscrol-theme";
 var LM_ICON_FOR_DARK = "/pics/lm.png";
 var LM_ICON_FOR_LIGHT = "/pics/darkmode.png";
-var USER_BACKGROUND_THEMES = ["aurora", "ocean", "sunset", "yellow", "crystal"];
+var USER_BACKGROUND_THEMES = ["aurora", "ocean", "sunset"];
 var USER_BACKGROUND_STORAGE_PREFIX = "jisscrol-user-background:";
 var currentBackgroundUser = null;
 
@@ -37,7 +37,12 @@ function applyUserBackground(user) {
   if (!isVerifiedBackgroundUser(user)) return;
 
   try {
-    var selected = localStorage.getItem(getUserBackgroundStorageKey(user.id));
+    var key = getUserBackgroundStorageKey(user.id);
+    var selected = localStorage.getItem(key);
+    if (selected && USER_BACKGROUND_THEMES.indexOf(selected) === -1) {
+      localStorage.removeItem(key);
+      return;
+    }
     if (USER_BACKGROUND_THEMES.indexOf(selected) !== -1) {
       document.documentElement.classList.add("user-background-" + selected);
     }
@@ -245,8 +250,6 @@ function initSideMenu() {
           '<button type="button" class="side-background-option" data-background="aurora" aria-label="Aurora background" aria-pressed="false"><span class="side-background-swatch side-background-aurora" aria-hidden="true"></span></button>' +
           '<button type="button" class="side-background-option" data-background="ocean" aria-label="Ocean background" aria-pressed="false"><span class="side-background-swatch side-background-ocean" aria-hidden="true"></span></button>' +
           '<button type="button" class="side-background-option" data-background="sunset" aria-label="Sunset background" aria-pressed="false"><span class="side-background-swatch side-background-sunset" aria-hidden="true"></span></button>' +
-          '<button type="button" class="side-background-option" data-background="yellow" aria-label="Bright yellow background" aria-pressed="false"><span class="side-background-swatch side-background-yellow" aria-hidden="true"></span></button>' +
-          '<button type="button" class="side-background-option" data-background="crystal" aria-label="Crystal ice and water background" aria-pressed="false"><span class="side-background-swatch side-background-crystal" aria-hidden="true"></span></button>' +
           '<button type="button" class="side-background-option" data-background="" aria-label="Default background" aria-pressed="false"><span class="side-background-swatch side-background-default" aria-hidden="true"></span></button>' +
         '</div>' +
       '</section>' +
@@ -1674,12 +1677,48 @@ function renderBody(post) {
 
   function renderChips(list) {
     chipsEl.innerHTML = "";
-    list.forEach(function (k, i) {
-      var name = k.name || k.keyword;
-      var a = el("a", "dc-chip", name);
-      a.href = "/search/?q=" + encodeURIComponent(name);   // tap -> results on the search page
+
+    var unique = new Map();
+    list.forEach(function (k) {
+      var name = String(k.name || k.keyword || "").trim();
+      if (!name) return;
+
+      var key = name.toLocaleLowerCase();
+      var count = Number(k.count);
+      if (!Number.isFinite(count) || count < 1) count = 1;
+
+      if (unique.has(key)) {
+        var existing = unique.get(key);
+        existing.count = Math.max(existing.count, count);
+      } else {
+        unique.set(key, {
+          name: name,
+          keyword: k.keyword || name,
+          count: count
+        });
+      }
+    });
+
+    var items = Array.from(unique.values()).sort(function (a, b) {
+      return b.count - a.count;
+    });
+    var rows = [el("div", "dc-chip-row"), el("div", "dc-chip-row")];
+    var splitIndex = Math.ceil(items.length / 2);
+
+    items.forEach(function (item, i) {
+      var a = el("a", "dc-chip");
+      a.appendChild(el("span", "dc-chip-name", item.name));
+      if (item.count > 1) {
+        a.appendChild(el("span", "dc-chip-count", item.count + "\u00D7"));
+      }
+      a.href = "/search/?q=" + encodeURIComponent(item.keyword);
+      a.setAttribute("aria-label", item.name + " " + item.count + " " + (item.count === 1 ? "mention" : "mentions"));
       a.style.animationDelay = (i * 25) + "ms";
-      chipsEl.appendChild(a);
+      rows[i < splitIndex ? 0 : 1].appendChild(a);
+    });
+
+    rows.forEach(function (row, i) {
+      if (row.children.length) chipsEl.appendChild(row);
     });
   }
 
