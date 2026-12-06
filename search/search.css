@@ -142,9 +142,9 @@ html.light-mode .searchIntro.is-searching {
   width: auto;
   min-height: clamp(46.4px, calc(42.533px + 1.208vw), 58px);
   gap: clamp(8.4px, calc(7.2px + 0.375vw), 12px);
-  padding: 6px 7px 6px clamp(12.6px, calc(10.8px + 0.563vw), 18px);
+  padding: 6px 5px 6px clamp(12.6px, calc(10.8px + 0.563vw), 18px);
   border: 1px solid #47433d;
-  border-radius: 12px;
+  border-radius: 30px;
   background: #0e0e0e;
   box-shadow: 0 12px 36px rgba(0, 0, 0, .24);
   margin-bottom: 30px;
@@ -166,7 +166,7 @@ html.light-mode .searchIntro.is-searching {
   font-family: inherit;
   font-size: clamp(18px,2vw, 27px);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.2;
 }
 
 #site-search-input::placeholder {
@@ -188,7 +188,7 @@ html.light-mode .searchIntro.is-searching {
   justify-content: center;
   min-height: clamp(36px, calc(33.333px + 0.833vw), 44px);
   gap: clamp(7px, calc(6px + 0.313vw), 10px);
-  padding: 0 20px;
+  padding: 0 10px;
   border: 0;
   border-radius: 8px;
   background: var(--search-accent);
