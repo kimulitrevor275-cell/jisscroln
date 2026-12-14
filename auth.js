@@ -1013,6 +1013,7 @@ function renderArticleByline(article = {}) {
     <div>
     ${article.id ? bookmarkButtonMarkup(article.id) : ''}
     </div>
+    
   </div>`;
 }
 var bookmarkedIds = new Set();

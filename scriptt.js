@@ -147,7 +147,7 @@ function renderHomeUgandaNews(anchor) {
   section.className = "home-uganda-news news-section-permanent";
   section.setAttribute("aria-label", "Uganda headlines");
   section.innerHTML = `
-    <h2 class="news-story-section-title">Today - What's happening</h2>
+    <h2 id="forup"class="news-story-section-title">Today - What's happening</h2>
     <div class="news-module is-loading" aria-busy="true">
       ${Array.from({ length: 2 }, function () {
         return `<div class="news-headline-skeleton" aria-hidden="true">
@@ -354,7 +354,7 @@ function renderPost(post) {
   }
 
   return `
-    ${post.label && String(post.label).trim() ? `<b id="label">...${post.label}</b>` : ""}
+    ${post.label && String(post.label).trim() ? `<b id="label">shar${post.label}</b>` : ""}
     <h2 class ="headlines">${post.headline}${post.link ? ` <a href="${post.link}" target="_blank" rel="noopener">view↗</a>` : ""}</h2>
     <div class="article-meta-line">
       <b id="time">${post.time}</b>

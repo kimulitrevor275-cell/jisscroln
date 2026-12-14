@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Lexend:wght@100..900&family=Outfit:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap');
 
 :root {
@@ -10,6 +10,7 @@
   --siteTitleColor: #f5f5f5;
   --siteFontBody: 'Inter', Arial, sans-serif;
   --siteFontHeading: 'Outfit', Arial, sans-serif;
+  --news-headline-card-height: clamp(112px, calc(80px + 6.25vw), 144px);
 }
 
 html.light-mode {
@@ -154,11 +155,11 @@ body {
 .dc-head h2 { margin: 0; font-size: clamp(10px, calc(9.667px + 0.104vw), 11px); letter-spacing: .3px; }
 
 .dc-shuffle {
-  width: 19px; height: 19px; display: flex; place-items: center;
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
   border-radius: 50%; border: 1.5px solid #546ef2; background: transparent; color: #bbb;
   cursor: pointer; transition: transform .35s, color .2s, border-color .2s;
 }
-.dc-shuffle svg { width: 17px; height: 17px; margin: 2px; }
+.dc-shuffle svg { width: 16px; height: 16px; stroke-width: 2.5px; }
 .dc-shuffle:hover { color: #fff; border-color: #444; }
 .dc-shuffle.spin { transform: rotate(360deg); }
 
@@ -180,7 +181,6 @@ body {
   gap: 5px;
   width: max-content;
 }
-
 .dc-chip {
   display: inline-flex;
   flex: 0 0 auto;
@@ -189,7 +189,7 @@ body {
   padding: 6px 4px;
   border-radius: 3px;
   border: 1px solid #78787a;
-  background: transparent;
+  background: ;
   color: #9e9ea0;
   font-size: clamp(10px, calc(9.667px + 0.104vw), 11px);
   font-weight: 600;
@@ -199,9 +199,10 @@ body {
   animation: dcIn .25s ease both;
   transition: background .2s, color .2s, border-color .2s, transform .15s;
 }
+
 .dc-chip-count {
-  color: #63cdb0;
-  font-size: 7px;
+  color: #b4f9e7;
+  font-size: 9px;
   font-weight: 500;
   line-height: 1;
 }
@@ -273,16 +274,15 @@ h2,.headline{
   background: #000;
   flex-wrap: nowrap;
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 6%),        /* faint edge line */
-    0 6px 14px -4px rgb(0 0 0 / 75%),     /* tight, dark contact shadow */
-    0 22px 40px -14px rgb(0 0 0 / 65%);   /* long, soft falloff */
+    0 1px 0 rgb(255 255 255 / 6%),
+    0 6px 14px -4px rgb(0 0 0 / 75%),
+    0 22px 40px -14px rgb(0 0 0 / 65%);
 }
-
 
 #header::after {
   content: '';
   position: absolute;
-  inset: 100% 0 auto 0;
+  inset: 100% 0 auto;
   height: 36px;
   pointer-events: none;
   background: linear-gradient(
@@ -293,10 +293,12 @@ h2,.headline{
     transparent 100%
   );
 }
+
 html.light-mode #header {
   background: rgb(245 245 245 / 78%);
   box-shadow: 0 12px 30px -16px rgba(204, 204, 204, 0.721);
 }
+
 html.light-mode #header::after {
   background: linear-gradient(to bottom, rgba(245, 245, 245, 0.973), rgb(245 245 245 / 35%) 50%, transparent);
 }
@@ -597,10 +599,10 @@ h1 {
 }
 
 #forup {
-  font-family: var(--siteFontHeading);
+  font-family: "Poppins", sans-serif;;
   font-weight: 700;
   font-size: clamp(20px, 3vw, 30px) !important;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   color: white;
   margin: 15px 0;
   margin-bottom: 5px;
@@ -2010,10 +2012,14 @@ html.light-mode.user-background-sunset header {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  margin: 20px 0 25px;
+  margin: 12px 0;
 }
 
-.home-uganda-news .news-module {
+.home-uganda-news {
+  --news-headline-card-height: clamp(92px, calc(68px + 3.7vw), 112px);
+}
+
+.news-module {
   box-sizing: border-box;
   container-type: inline-size;
   width: 100%;
@@ -2027,77 +2033,156 @@ html.light-mode.user-background-sunset header {
   -webkit-overflow-scrolling: touch;
 }
 
-.home-uganda-news .news-module::-webkit-scrollbar {
+.news-module::-webkit-scrollbar {
   display: none;
 }
 
-.home-uganda-news .news-track {
+.news-track {
   display: flex;
   width: max-content;
   min-width: 100%;
 }
 
-.home-uganda-news .news-page {
+.news-page {
   display: grid;
   box-sizing: border-box;
-  flex: 0 0 100cqw;
-  width: 100cqw;
+  flex: 0 0 98cqw;
+  width: 98cqw;
   min-width: 0;
-  grid-template-rows: repeat(3, minmax(88px, auto));
+  grid-template-rows: repeat(2, var(--news-headline-card-height));
   align-content: start;
   scroll-snap-align: start;
 }
 
-.home-uganda-news .news-headline-card,
-.home-uganda-news .news-headline-skeleton {
+.news-module.is-loading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.news-headline-card,
+.news-headline-skeleton {
   display: flex;
   align-items: center;
-  gap: clamp(8.4px, calc(7.2px + 0.375vw), 12px);
+  gap: clamp(7px, calc(6px + 0.313vw), 10px);
   min-width: 0;
-  min-height: clamp(70.4px, calc(64.533px + 1.833vw), 88px);
+  height: var(--news-headline-card-height);
+  min-height: 0;
   padding: 8px 0;
   border-bottom: 1px solid rgb(127 127 127 / 38%);
 }
 
-.home-uganda-news .news-headline-card {
+.news-headline-card {
+  width: 100%;
+  margin: 0;
   cursor: pointer;
   color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: color .18s ease, background-color .18s ease;
 }
 
-.home-uganda-news .news-headline-card:focus-visible {
+.news-headline-card:hover {
+  color: var(--site-accent-hover);
+}
+
+.news-headline-card:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-.home-uganda-news .news-headline-image,
-.home-uganda-news .news-skeleton-image {
-  flex: 0 0 clamp(72px, 22vw, 160px);
-  width: clamp(72px, 22vw, 160px);
-  height: clamp(64px, calc(58.667px + 1.667vw), 80px);
+.news-headline-image,
+.news-skeleton-image {
+  flex: 0 0 clamp(64px, 16vw, 104px);
+  width: clamp(64px, 16vw, 104px);
+  height: clamp(48px, calc(44px + 1.25vw), 64px);
   margin: 0;
   object-fit: cover;
 }
 
-.home-uganda-news .news-headline-content,
-.home-uganda-news .news-skeleton-content {
+.news-headline-content,
+.news-skeleton-content {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.home-uganda-news .news-headline-title {
+.news-headline-title {
   margin: 0;
-  font: 500 clamp(16px, 2vw, 24px)/1.35 "Outfit", sans-serif;
+  font: 500 clamp(14px, 1.5vw, 18px)/1.25 "Outfit", sans-serif;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
-.home-uganda-news .news-headline-meta {
+.news-headline-meta {
   width: fit-content;
   max-width: 100%;
   margin-top: 5px;
   padding: 2px 5px;
+  overflow: hidden;
   border-radius: 3px;
   background: rgb(255 255 255 / 6%);
-  font: 400 clamp(12px, 1vw, 16px)/1.4 "Lexend", sans-serif;
+  font: 400 clamp(10px, .9vw, 13px)/1.2 "Lexend", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.news-headline-meta > span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.news-headline-meta a {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.news-headline-skeleton {
+  background: linear-gradient(90deg, #222 20%, #383838 50%, #222 80%);
+  background-size: 200% 100%;
+  animation: news-story-shimmer 1.25s ease-in-out infinite;
+}
+
+.news-skeleton-image,
+.news-skeleton-line,
+.news-skeleton-meta {
+  background: linear-gradient(90deg, #222 20%, #383838 50%, #222 80%);
+  background-size: 200% 100%;
+  animation: news-story-shimmer 1.25s ease-in-out infinite;
+}
+
+.news-skeleton-image {
+  display: block;
+}
+
+.news-skeleton-content {
+  display: grid;
+  gap: clamp(6.3px, calc(5.4px + 0.281vw), 9px);
+}
+
+.news-skeleton-line,
+.news-skeleton-meta {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+}
+
+.news-skeleton-line {
+  width: 90%;
+}
+
+.news-skeleton-line-short {
+  width: 62%;
+}
+
+.news-skeleton-meta {
+  width: 46%;
+  height: 8px;
 }
 
 .news-source-dot {
@@ -2118,44 +2203,6 @@ html.light-mode.user-background-sunset header {
   color: inherit;
   opacity: .9;
   font: 400 clamp(11.44px, calc(10.92px + 0.163vw), 13px)/1.4 "Lexend", Arial, sans-serif;
-}
-
-.home-uganda-news .news-headline-meta a {
-  color: #72a7f7;
-  text-decoration: underline;
-}
-
-.home-uganda-news .news-headline-skeleton {
-  background: linear-gradient(90deg, #222 20%, #383838 50%, #222 80%);
-  background-size: 200% 100%;
-  animation: news-story-shimmer 1.25s ease-in-out infinite;
-}
-
-.home-uganda-news .news-skeleton-image {
-  display: block;
-  background: rgb(255 255 255 / 10%);
-}
-
-.home-uganda-news .news-skeleton-content {
-  display: grid;
-  gap: clamp(6.3px, calc(5.4px + 0.281vw), 9px);
-}
-
-.home-uganda-news .news-skeleton-line,
-.home-uganda-news .news-skeleton-meta {
-  display: block;
-  height: 10px;
-  border-radius: 5px;
-  background: rgb(255 255 255 / 12%);
-}
-
-.home-uganda-news .news-skeleton-line-short {
-  width: 62%;
-}
-
-.home-uganda-news .news-skeleton-meta {
-  width: 46%;
-  height: 8px;
 }
 
 .news-story-card {
@@ -2204,18 +2251,30 @@ html.light-mode.user-background-sunset header {
   text-underline-offset: 2px;
 }
 
-html.light-mode .home-uganda-news .news-headline-card,
-html.light-mode .home-uganda-news .news-headline-skeleton {
+html.light-mode .news-headline-card,
+html.light-mode .news-headline-skeleton {
+  color: #222;
   border-bottom-color: #ddd;
 }
 
-html.light-mode .home-uganda-news .news-headline-meta,
+html.light-mode .news-headline-meta,
 html.light-mode .news-story-source {
   background: rgb(0 0 0 / 5%);
 }
 
-html.light-mode .home-uganda-news .news-headline-skeleton {
+html.light-mode .news-headline-skeleton {
+  background-color: #fff;
   background-image: linear-gradient(90deg, #e5e5e5 20%, #f5f5f5 50%, #e5e5e5 80%);
+}
+
+html.light-mode .news-skeleton-image,
+html.light-mode .news-skeleton-line,
+html.light-mode .news-skeleton-meta {
+  background-image: linear-gradient(90deg, #e5e5e5 20%, #f5f5f5 50%, #e5e5e5 80%);
+}
+
+html.light-mode .news-headline-meta > span {
+  color: #333;
 }
 
 html.user-background-aurora:not(.light-mode) .post-card,
@@ -2275,21 +2334,15 @@ html.light-mode.user-background-sunset .engage-panel {
   color: #20252b;
 }
 
-@media (max-width: 520px) {
-  .home-uganda-news .news-headline-card {
-    gap: clamp(7px, calc(6px + 0.313vw), 10px);
-  }
-}
-
 @keyframes news-story-shimmer {
   to { background-position: -200% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-uganda-news .news-headline-skeleton,
-  .home-uganda-news .news-skeleton-image,
-  .home-uganda-news .news-skeleton-line,
-  .home-uganda-news .news-skeleton-meta {
+  .news-headline-skeleton,
+  .news-skeleton-image,
+  .news-skeleton-line,
+  .news-skeleton-meta {
     animation: none;
   }
 }
