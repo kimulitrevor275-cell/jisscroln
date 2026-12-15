@@ -803,6 +803,7 @@ function renderOpinions(postId, opinions) {
   var empty = document.getElementById("oe-" + postId);
   var showMore = document.getElementById("osm-" + postId);
   var cc = document.getElementById("cc-" + postId);
+  var metaCc = document.getElementById("cc-meta-" + postId);
   if (!list || !empty || !showMore) return;
 
   list.querySelectorAll(".opinion-card").forEach(function (c) {
@@ -810,6 +811,7 @@ function renderOpinions(postId, opinions) {
   });
 
   if (cc) cc.textContent = opinions.length;
+  if (metaCc) metaCc.textContent = opinions.length;
 
   if (opinions.length === 0) {
     empty.style.display = "block";
@@ -1023,7 +1025,7 @@ function renderArticleByline(article = {}) {
       <svg class="commentbtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.3 0-2.5-.3-3.6-.8L3 21l1.6-4.9A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/>
       </svg>
-      <span id="cc-${postId}">0</span>
+      <span id="cc-meta-${postId}">0</span>
       <p class='artl'>Comments</p>
     </button>
     </div>

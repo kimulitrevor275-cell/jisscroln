@@ -276,7 +276,7 @@ h2,.headline{
   box-shadow:
     0 1px 0 rgb(255 255 255 / 6%),
     0 6px 14px -4px rgb(0 0 0 / 75%),
-    0 22px 40px -14px rgb(0 0 0 / 65%);
+    0 10px 40px -14px rgb(0 0 0 / 65%);
 }
 
 #header::after {
@@ -295,7 +295,7 @@ h2,.headline{
 }
 
 html.light-mode #header {
-  background: rgb(245 245 245 / 78%);
+  background: #f5f5f5c7;
   box-shadow: 0 12px 30px -16px rgba(204, 204, 204, 0.721);
 }
 
@@ -815,7 +815,7 @@ img:hover { border-color: #444; }
   color: #a1a1a2;
   font: 500 clamp(10px, calc(9.667px + 0.104vw), 11px)/1.2 "Outfit", sans-serif;
 }
-.article-byline span{
+.article-byline > span{
   margin-right: 10px;
 }
     .hiconbtn, .btnBookmark {
