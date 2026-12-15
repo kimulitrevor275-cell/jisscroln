@@ -2157,29 +2157,6 @@ body::-webkit-scrollbar {
   color: #f4f6f8;
 }
 
-.artlcom .btn-engage {
-  gap: 6px;
-  padding: 4px 8px;
-  border-radius: inherit;
-  color: inherit;
-}
-
-.artlcom .btn-engage:hover {
-  background: rgb(255 255 255 / 8%);
-}
-
-.artlcom .commentbtn {
-  width: 17px;
-  height: 17px;
-}
-
-.artlcom .artl {
-  max-width: none;
-  margin: 0;
-  font-size: clamp(10px, 1vw, 12px);
-  line-height: 1;
-  white-space: nowrap;
-}
 
 html.light-mode .artlcom {
   border-color: #d7dce2;
