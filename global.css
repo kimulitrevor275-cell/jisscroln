@@ -188,7 +188,7 @@ body {
   gap: 2px;
   padding: 6px 4px;
   border-radius: 3px;
-  border: 1px solid #78787a;
+  border: 0.6px solid #78787a;
   background: transparent;
   color: #9e9ea0;
   font-size: clamp(10px, calc(9.667px + 0.104vw), 11px);
@@ -2149,7 +2149,7 @@ body::-webkit-scrollbar {
   align-items: center;
   max-width: none;
   padding: 3px;
-  border: 0.7px solid rgb(255 255 255 / 12%);
+  border: 0.6px solid rgb(255 255 255 / 12%);
   border-radius: 3px;
   margin-left: 10px;
   margin-right: 10px;
@@ -2183,12 +2183,12 @@ body::-webkit-scrollbar {
 
 html.light-mode .artlcom {
   border-color: #d7dce2;
-  background-color: #f1f3f5;
+  background-color: transparent;
   color: #353b45;
 }
 
 html.light-mode .artlcom .btn-engage:hover {
-  background: #e6eaf0;
+  background: transparent;
 }
 .news-headline-meta > span {
   display: block;
