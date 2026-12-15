@@ -1,6 +1,8 @@
 var likedMap = {};
 var STORIES_API = 'https://jisscrol-opinions.onrender.com';
 var cur = 0, x0 = null, open = false, cards = [];
+var autoAdvance = null;
+var AUTO_ADVANCE_DELAY = 5000;
 
 var stack = document.getElementById('stack');
 var count = document.getElementById('count');
@@ -28,15 +30,45 @@ function place() {
   cards.forEach(function(c, i) {
     var p = (i - cur + n) % n;
     c.dataset.pos = p > 3 ? 'h' : p;
+    c.setAttribute('aria-hidden', p > 3 ? 'true' : 'false');
     c.querySelector('.more').textContent = open ? 'Close' : 'Read more';
   });
-  count.textContent = n ? (cur + 1) + ' / ' + n : '';
+  if (count) count.textContent = n ? (cur + 1) + ' / ' + n : '';
 }
 
 function go(d) {
   cur = (cur + d + cards.length) % cards.length;
   place();
 }
+
+function stopAutoAdvance() {
+  if (autoAdvance !== null) {
+    clearTimeout(autoAdvance);
+    autoAdvance = null;
+  }
+}
+
+function scheduleAutoAdvance() {
+  stopAutoAdvance();
+  if (
+    open ||
+    cards.length < 2 ||
+    document.hidden ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ) return;
+
+  autoAdvance = setTimeout(function() {
+    autoAdvance = null;
+    if (open || cards.length < 2) return;
+    fly(1);
+    scheduleAutoAdvance();
+  }, AUTO_ADVANCE_DELAY);
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) stopAutoAdvance();
+  else scheduleAutoAdvance();
+});
 
 function fly(dx) {
   var f = cards[cur];
@@ -52,6 +84,12 @@ function fly(dx) {
   }, 260);
 }
 
+function escapeText(value) {
+  var el = document.createElement('span');
+  el.textContent = value == null ? '' : String(value);
+  return el.innerHTML;
+}
+
 function render(DATA) {
   stack.innerHTML = '';
   cards = [];
@@ -65,19 +103,20 @@ function render(DATA) {
   DATA.forEach(function(s) {
     var card = document.createElement('div');
     card.className = 'rcard';
+    card.tabIndex = 0;
 
     var paras = (Array.isArray(s.body) ? s.body : (s.body || '').split('\n')).filter(Boolean);
-    var bodyHtml = paras.map(function(p) { return '<p>' + p + '</p>'; }).join('');
+    var bodyHtml = paras.map(function(p) { return '<p>' + escapeText(p) + '</p>'; }).join('');
 
     card.innerHTML =
       '<div class="r-img"><img alt=""></div>' +
       '<div class="r-meta">' +
-        '<div class="r-date">' + (s.badge || '') + '</div>' +
-        '<h3 class="r-title">' + s.title + '</h3>' +
+        '<div class="r-date">' + escapeText(s.badge || '') + '</div>' +
+        '<h3 class="r-title">' + escapeText(s.title || 'Untitled story') + '</h3>' +
         '<div class="r-body">' + bodyHtml + '</div>' +
         '<div class="r-row">' +
           '<button class="more">Read more</button>' +
-          '<button class="like-btn" data-id="' + s.id + '">' +
+          '<button class="like-btn" data-id="' + escapeText(s.id) + '" aria-label="Like story">' +
             '<img src="/pics/iconsthumbsup.png" alt="Like">' +
             '<span class="lcount">0</span>' +
           '</button>' +
@@ -85,7 +124,7 @@ function render(DATA) {
       '</div>';
 
     var img = card.querySelector('.r-img img');
-    img.alt = s.title;
+    img.alt = s.title || 'Story image';
     img.crossOrigin = 'anonymous';
     img.onload = function() { paint(card, img); };
     img.src = s.img || '';
@@ -124,44 +163,80 @@ function render(DATA) {
       open = !open;
       stack.classList.toggle('open', open);
       place();
+      if (open) stopAutoAdvance();
+      else scheduleAutoAdvance();
     });
   });
 
   place();
+  scheduleAutoAdvance();
 }
 
 // ── SWIPE ──
 
 var t0 = 0;
 
-stack.addEventListener('pointerdown', function(e) {
-  if (open || !cards.length || e.target.closest('button')) return;
-  x0 = e.clientX;
+stack.addEventListener('touchstart', function(e) {
+  stopAutoAdvance();
+  if (open || !cards.length || e.target.closest('button') || e.touches.length !== 1) return;
+  x0 = e.touches[0].clientX;
   t0 = Date.now();
-  stack.setPointerCapture(e.pointerId);
-});
+}, { passive: true });
 
-stack.addEventListener('pointermove', function(e) {
+stack.addEventListener('touchmove', function(e) {
   if (x0 === null) return;
-  var dx = e.clientX - x0, f = cards[cur];
+  var dx = e.touches[0].clientX - x0, f = cards[cur];
   f.style.transition = 'none';
   f.style.transform = 'translateX(' + dx + 'px) rotate(' + Math.round(dx / 25) + 'deg)';
-});
+}, { passive: true });
 
-function endSwipe(e) {
+function endSwipe(clientX) {
   if (x0 === null) return;
-  var dx = e.clientX - x0, f = cards[cur];
+  var dx = clientX - x0, f = cards[cur];
   var speed = Math.abs(dx) / Math.max(Date.now() - t0, 1);
   x0 = null;
   f.style.transition = '';
-  if (Math.abs(dx) > 70 || (Math.abs(dx) > 30 && speed > 0.5)) { fly(dx); } else { f.style.transform = ''; }
+  if (Math.abs(dx) > 70 || (Math.abs(dx) > 30 && speed > 0.5)) {
+    fly(dx);
+  } else {
+    f.style.transform = '';
+  }
 }
 
-stack.addEventListener('pointerup', endSwipe);
-stack.addEventListener('pointercancel', endSwipe);
+stack.addEventListener('touchend', function(e) {
+  if (x0 !== null && e.changedTouches.length) endSwipe(e.changedTouches[0].clientX);
+  scheduleAutoAdvance();
+}, { passive: true });
 
-document.getElementById('nx').addEventListener('click', function() { if (!open && cards.length) fly(1); });
-document.getElementById('pv').addEventListener('click', function() { if (!open && cards.length) go(-1); });
+stack.addEventListener('touchcancel', function() {
+  if (x0 !== null) {
+    x0 = null;
+    cards[cur].style.transition = '';
+    cards[cur].style.transform = '';
+  }
+  scheduleAutoAdvance();
+}, { passive: true });
+
+stack.addEventListener('keydown', function(e) {
+  if (!cards.length || e.target.closest('button')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); scheduleAutoAdvance(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); fly(1); scheduleAutoAdvance(); }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    open = !open;
+    stack.classList.toggle('open', open);
+    place();
+    if (open) stopAutoAdvance();
+    else scheduleAutoAdvance();
+  }
+  if (e.key === 'Escape' && open) {
+    e.preventDefault();
+    open = false;
+    stack.classList.remove('open');
+    place();
+    scheduleAutoAdvance();
+  }
+});
 
 // ── FETCH AND RENDER ──
 
