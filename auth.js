@@ -213,7 +213,6 @@ var SIDE_LINKS = [
   { label: "About",           href: "/about/#who" },
   { label: "Privacy",         href: "/about/#privacy" },
   { label: "Terms of use",    href: "/about/#terms" },
-  { label: "Data sources",    href: "/about/#data-sources" },
   { label: "Takedown requests", href: "/about/#takedowns" },
   { label: "Contact",         href: "/about/#contact" }
 ];
@@ -1002,18 +1001,32 @@ function showTickerSkeleton() {
   document.head.appendChild(style);
 })();
 const API_BASE = 'https://jisscrol-opinions.onrender.com';
-const SITE_URL = 'https://jisscroln.vercel.app';
+const SITE_URL = 'https://jiscrol.com';
 function renderArticleByline(article = {}) {
-  return `<div class="article-byline"><img src="/pics/logog.svg" alt="" aria-hidden="true"><span>By JiScroL</span>
+  const postId = escapeHtml(article.id ?? '');
+  const headline = escapeHtml(article.headline || '');
+
+  return `<div class="article-byline">
+    <img src="/pics/logog.svg" alt="" aria-hidden="true">
+    <span>By JiScroL</span>
     <button class="hiconbtn share-btn" type="button" aria-label="Share article"
-            data-id="${escapeHtml(article.id ?? '')}"
-            data-headline="${escapeHtml(article.headline || '')}">
+            data-id="${postId}"
+            data-headline="${headline}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
     </button>
     <div>
-    ${article.id ? bookmarkButtonMarkup(article.id) : ''}
+      ${article.id ? bookmarkButtonMarkup(article.id) : ''}
     </div>
+    <div class="artlcom">
     
+    <button class="btn-engage" id="bte-${postId}" type="button" aria-label="View comments">
+      <svg class="commentbtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.3 0-2.5-.3-3.6-.8L3 21l1.6-4.9A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/>
+      </svg>
+      <span id="cc-${postId}">0</span>
+      <p class='artl'>Comments</p>
+    </button>
+    </div>
   </div>`;
 }
 var bookmarkedIds = new Set();

@@ -189,7 +189,7 @@ body {
   padding: 6px 4px;
   border-radius: 3px;
   border: 1px solid #78787a;
-  background: ;
+  background: transparent;
   color: #9e9ea0;
   font-size: clamp(10px, calc(9.667px + 0.104vw), 11px);
   font-weight: 600;
@@ -2127,7 +2127,20 @@ html.light-mode.user-background-sunset header {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
+.artl{
+  font-size:8px;
+}
+.artlcom{
+  right: 0;
+  position: absolute;
+  padding:  4px;
+  max-width: 100px;
+  border-radius: 3px;
+  margin-left: 10px;
+  margin-right: 10px;
+  display: flex;
+  background-color: #fcfbfb;
+}
 .news-headline-meta > span {
   display: block;
   min-width: 0;

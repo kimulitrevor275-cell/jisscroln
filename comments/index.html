@@ -9,7 +9,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
  
-  <title>Comments</title>
+  <title>JiScroL | Story and Reader Opinions</title>
+<meta name="description" content="Read this story on JiScroL and join the conversation with reader ratings and opinions.">
   <script src="/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -604,7 +605,7 @@
   <script>
   (function () {
     const API_BASE = 'https://jisscrol-opinions.onrender.com';
-    const SITE_URL = 'https://jisscroln.vercel.app';
+    const SITE_URL = 'https://jiscrol.com';
     
     const MAX_COMMENT_LENGTH = 500;
 
@@ -704,7 +705,57 @@ function setStatus(message, type) {
         return '';
       }
     }
+function setMetaTag(attr, key, content) {
+  let el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
+function setCanonical(href) {
+  let el = document.head.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function makeDescription(text) {
+  const plain = String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (plain.length <= 155) return plain;
+  return plain.slice(0, 155).replace(/\s+\S*$/, '') + '…';
+}
+
+function setPageMeta(article) {
+  const headline = article.headline ? String(article.headline).trim() : '';
+  const title = (headline ? headline.slice(0, 80) + ' | ' : '') + 'JiScroL';
+  const description = makeDescription(article.body) ||
+    'Read this story on JiScroL and join the conversation with reader ratings and opinions.';
+  const url = SITE_URL + '/comments/?post_id=' + encodeURIComponent(article.id);
+
+  const media = article.media && article.media.length ? article.media : safeLegacyMedia(article);
+  const firstImage = media.find(function (m) { return m && m.type === 'image' && getSafeHttpUrl(m.url); });
+
+  document.title = title;
+  setMetaTag('name', 'description', description);
+  setCanonical(url);
+  setMetaTag('property', 'og:type', 'article');
+  setMetaTag('property', 'og:title', headline || 'JiScroL');
+  setMetaTag('property', 'og:description', description);
+  setMetaTag('property', 'og:url', url);
+  setMetaTag('property', 'og:site_name', 'JiScroL');
+  setMetaTag('name', 'twitter:card', firstImage ? 'summary_large_image' : 'summary');
+  if (firstImage) setMetaTag('property', 'og:image', firstImage.url);
+}
+
+function setNoIndex() {
+  setMetaTag('name', 'robots', 'noindex');
+}
     function formatTime(value) {
       if (!value) return 'Just now';
       const d = new Date(value);
@@ -909,7 +960,12 @@ function setStatus(message, type) {
     function renderArticle(article) {
       currentArticle = article;
       renderHeadline(article);
-      document.title = (article.headline ? String(article.headline).slice(0, 80) + ' | ' : '') + 'JiScroL';
+      if (requestedNews) {
+  document.title = (article.headline ? String(article.headline).slice(0, 80) + ' | ' : '') + 'JiScroL';
+  setNoIndex();
+} else {
+  setPageMeta(article);
+}
       articleTime.textContent = article.time || '';
       articleTime.setAttribute('aria-busy', 'false');
 
@@ -1021,6 +1077,7 @@ function setStatus(message, type) {
     }
 
     function showNoArticle() {
+       setNoIndex();
       articleMedia.innerHTML = '';
       articleMedia.classList.remove('media-fill');
       mediaStage.classList.remove('has-media');
