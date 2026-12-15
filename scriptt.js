@@ -354,7 +354,7 @@ function renderPost(post) {
   }
 
   return `
-    ${post.label && String(post.label).trim() ? `<b id="label">shar${post.label}</b>` : ""}
+    ${post.label && String(post.label).trim() ? `<b id="label">${post.label}</b>` : ""}
     <h2 class ="headlines">${post.headline}${post.link ? ` <a href="${post.link}" target="_blank" rel="noopener">view↗</a>` : ""}</h2>
     <div class="article-meta-line">
       <b id="time">${post.time}</b>
