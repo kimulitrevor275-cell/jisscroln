@@ -188,30 +188,29 @@
     .headline {
       margin: 0 0 8px;
       font-family: var(--siteFontHeading);
-      font-weight: 600;
-      font-size: max(20px, clamp(1.5rem, 3vw, 2.6rem));
-      line-height: 1.12;
+      font-weight: 700;
+      font-size: clamp(28px, 5vw, 56px);
+      line-height: 1.08;
       letter-spacing: -0.03em;
       color: #fff;
     }
     .headline[aria-busy="true"] { display: block; }
-    .headline .skeleton { display: block; height: clamp(30px, 3.3vw, 42px); margin: 0 0 8px; }
+    .headline .skeleton { display: block; height: clamp(32px, 5vw, 60px); margin: 0 0 8px; }
     .headline .skeleton-headline { width: 92%; }
     .headline .skeleton-headline-short { width: 68%; margin-bottom: 0; }
 
     .seeMore { margin-top: 8px; }
 
     .article-time {
-      display: inline-block;
-      margin: 6px 0 0;
+      min-width: 0;
+      margin: 0;
       color: var(--muted);
-      font-size: clamp(14.08px, calc(13.44px + 0.2vw), 16px);
-      font-weight: 500;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
+      font: 700 clamp(16px, 3vw, 25px)/normal 'Inter', Arial, sans-serif;
+      text-align: right;
+      overflow-wrap: anywhere;
     }
     .article-time a { color: var(--accent-2); }
-    .article-time .skeleton-time { display: block; width: clamp(176px, calc(161.333px + 4.583vw), 220px); height: 30px; margin-top: 0; }
+    .article-time .skeleton-time { display: block; width: clamp(176px, calc(161.333px + 4.583vw), 220px); max-width: 100%; height: 30px; margin-top: 0; }
 
     .article-copy {
       margin: 14px 0 0;
@@ -232,37 +231,97 @@
       text-underline-offset: 3px;
     }
 
-    .article-ratings { display: flex; align-items: center; gap: clamp(7px, calc(6px + 0.313vw), 10px); margin-top: 12px; width: 100%; }
+    .article-meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(7px, calc(6px + 0.313vw), 10px);
+      margin-top: 12px;
+    }
+
+    .article-ratings {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(7px, calc(6px + 0.313vw), 10px);
+      width: 100%;
+      margin: 0;
+      padding: 6px 8px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 3%)),
+        rgb(35 38 44 / 72%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 8px 20px rgb(0 0 0 / 20%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+    }
+
+    .article-bookmark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-meta .btnBookmark {
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      padding: 4px;
+      border-radius: 8px;
+    }
 
     .article-vote {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-width: clamp(46.4px, calc(42.533px + 1.208vw), 58px);
-      min-height: clamp(38.4px, calc(35.2px + 1vw), 48px);
-      padding: 4px clamp(5.6px, calc(4.8px + 0.25vw), 8px);
+      gap: 4px;
+      min-width: 20px;
+      padding: 0;
       border: 0;
       border-radius: 8px;
       background: transparent;
       color: var(--text);
-      font-size: clamp(17.6px, calc(16.8px + 0.25vw), 20px);
+      font: 400 clamp(14px, 2vw, 20px)/1 'Outfit', sans-serif;
       cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .article-vote:hover, .article-vote:focus-visible { background: var(--panel-2); }
+    .article-vote:hover { background: rgb(255 255 255 / 10%); }
+    .article-vote:focus-visible { background: var(--panel-2); }
     .article-vote:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
     .article-vote:disabled { cursor: default; }
     .article-vote.voted-good { color: #6ec98a; }
     .article-vote.voted-bad { color: #e07070; }
-    .article-vote img { width: 38px; height: 38px; object-fit: contain; margin: 0; border: 0; border-radius: 0; }
+    .article-vote .rating-icon { width: 26px; height: 26px; flex: none; color: inherit; transition: transform 180ms ease, filter 180ms ease; }
+    #articleLike .rating-icon { color: #6ec98a; }
+    #articleDislike .rating-icon { color: #e07070; }
+    #articleLike:not(:disabled):hover .rating-icon {
+      transform: scale(1.14) rotate(-8deg);
+      filter: drop-shadow(0 0 5px rgb(110 201 138 / 65%));
+    }
+    #articleDislike:not(:disabled):hover .rating-icon {
+      transform: scale(1.14) rotate(8deg);
+      filter: drop-shadow(0 0 5px rgb(224 112 112 / 65%));
+    }
+    .article-vote span { line-height: 1; }
 
     .article-rate-bar { display: flex; flex: 1; min-width: clamp(48px, calc(44px + 1.25vw), 60px); height: 7px; overflow: hidden; border-radius: 5px; background: #333; }
     .article-rate-good { height: 100%; background: #6ec98a; }
     .article-rate-bad { height: 100%; background: #e07070; }
 
+    html.light-mode .article-ratings {
+      background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 58%));
+      border-color: rgb(0 0 0 / 8%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 8px 20px rgb(0 0 0 / 8%);
+    }
+    html.light-mode .article-vote:hover { background: rgb(0 0 0 / 6%); }
+    html.light-mode .article-vote span { color: #111; }
+    @media (prefers-reduced-motion: reduce) {
+      .article-vote .rating-icon { transition: none; }
+      .article-vote:hover .rating-icon { transform: none; filter: none; }
+    }
+
     .media-stage.has-media .article-overlay { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 24px; padding: 0; }
     .media-stage.has-media .headline { color: #fff; font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.95); }
-    .media-stage.has-media .article-time { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
     .media-stage.has-media .icon-btn { color: #fff; }
     .media-stage.has-media .seeMore { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
 
@@ -278,10 +337,6 @@
     html.light-mode .media-stage.has-media .headline {
       color: var(--text) !important;
       text-shadow: 0 1px 5px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.72);
-    }
-    html.light-mode .media-stage.has-media .article-time {
-      color: var(--text);
-      text-shadow: 0 1px 4px rgba(255,255,255,0.9);
     }
     html.light-mode .media-stage.has-media .icon-btn {
       color: var(--text);
@@ -437,10 +492,12 @@
       .opinion-time { white-space: normal; overflow-wrap: anywhere; font-size: clamp(10px, calc(9.667px + 0.104vw), 11px); }
       .article-copy, .opinion-text { font-size: clamp(16px, 4vw, 18px); }
       .opinion-text { font-size: clamp(12.32px, calc(11.76px + 0.175vw), 14px); }
-      .headline { font-size: clamp(20px, 5vw, 26px); }
-      .article-ratings { gap: 4px; padding: 2px; }
-      .article-vote { min-width: clamp(43.2px, calc(39.6px + 1.125vw), 54px); gap: 2px; padding: 4px; }
-      .article-vote img { width: 32px; height: 32px; }
+      .headline { font-size: clamp(24px, 7vw, 36px); }
+      .headline .skeleton { height: clamp(30px, 7vw, 40px); }
+      .article-meta { gap: 4px; }
+      .article-ratings { gap: 4px; padding: 6px 8px; }
+      .article-vote { min-width: 20px; gap: 4px; padding: 0; }
+      .article-vote .rating-icon { width: 26px; height: 26px; }
       .article-rate-bar { min-width: auto; }
     }
 
@@ -550,25 +607,36 @@
           <span class="seeMore" id="showMore" style="display:none;">see more</span>
         </div>
       </div>
-      <div class="article-copy" id="articleBody"></div>
-      <div class="article-ratings" id="articleRatings" aria-label="Rate this article">
-        <button class="article-vote" id="articleLike" type="button" aria-label="Like article">
-          <img src="/pics/iconsthumbsup.png" alt="">
-          <span id="articleLikeCount">0</span>
-        </button>
-        <div class="article-rate-bar" aria-hidden="true">
-          <div class="article-rate-good" id="articleGoodBar" style="width:50%"></div>
-          <div class="article-rate-bad" id="articleBadBar" style="width:50%"></div>
+      <div class="article-meta">
+        <div class="article-ratings" id="articleRatings" aria-label="Rate this article">
+          <button class="article-vote" id="articleLike" type="button" aria-label="Like article">
+            <svg class="rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 10.5v10.75H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3.5Z"/>
+              <path d="m7.5 10.5 4.6-6.2a2.1 2.1 0 0 1 3.75 1.65L14.9 10.5h4.2a2.25 2.25 0 0 1 2.16 2.89l-1.77 6.25a2.25 2.25 0 0 1-2.16 1.61H7.5"/>
+            </svg>
+            <span id="articleLikeCount">0</span>
+          </button>
+          <div class="article-rate-bar" aria-hidden="true">
+            <div class="article-rate-good" id="articleGoodBar" style="width:50%"></div>
+            <div class="article-rate-bad" id="articleBadBar" style="width:50%"></div>
+          </div>
+          <button class="article-vote" id="articleDislike" type="button" aria-label="Dislike article">
+            <svg class="rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g transform="rotate(180 12 12)">
+                <path d="M7.5 10.5v10.75H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3.5Z"/>
+                <path d="m7.5 10.5 4.6-6.2a2.1 2.1 0 0 1 3.75 1.65L14.9 10.5h4.2a2.25 2.25 0 0 1 2.16 2.89l-1.77 6.25a2.25 2.25 0 0 1-2.16 1.61H7.5"/>
+              </g>
+            </svg>
+            <span id="articleDislikeCount">0</span>
+          </button>
         </div>
-        <button class="article-vote" id="articleDislike" type="button" aria-label="Dislike article">
-          <img src="/pics/iconsthumbsdown.png" alt="">
-          <span id="articleDislikeCount">0</span>
-        </button>
+        <div class="article-bookmark" id="articleBookmark"></div>
+        <p class="article-time" id="articleTime" aria-busy="true">
+          <span class="skeleton skeleton-time"></span>
+        </p>
       </div>
+      <div class="article-copy" id="articleBody"></div>
       <div class="status" id="ratingStatus" aria-live="polite"></div>
-      <p class="article-time" id="articleTime" aria-busy="true">
-        <span class="skeleton skeleton-time"></span>
-      </p>
     </header>
 
     <main class="content">
@@ -620,6 +688,7 @@
     const headlineEl = $('headline');
     const articleMedia = $('articleMedia');
     const articleTime = $('articleTime');
+    const articleBookmark = $('articleBookmark');
     const articleBody = $('articleBody');
     const showMore = $('showMore');
     const opinionsList = $('opinionsList');
@@ -865,8 +934,8 @@ function setNoIndex() {
       const badCount = Number(bad) || 0;
       const total = goodCount + badCount;
       const goodPercent = total ? Math.round((goodCount / total) * 100) : 50;
-      likeCount.textContent = String(goodCount);
-      dislikeCount.textContent = String(badCount);
+      likeCount.textContent = formatRatingCount(goodCount);
+      dislikeCount.textContent = formatRatingCount(badCount);
       goodBar.style.width = goodPercent + '%';
       badBar.style.width = (100 - goodPercent) + '%';
     }
@@ -960,6 +1029,10 @@ function setNoIndex() {
     function renderArticle(article) {
       currentArticle = article;
       renderHeadline(article);
+      if (article.id) {
+        articleBookmark.innerHTML = bookmarkButtonMarkup(article.id);
+        loadBookmarks();
+      }
       if (requestedNews) {
   document.title = (article.headline ? String(article.headline).slice(0, 80) + ' | ' : '') + 'JiScroL';
   setNoIndex();

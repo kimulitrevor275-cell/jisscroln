@@ -1255,14 +1255,23 @@ html.light-mode .post-video-error {
 
 /* ── RATING BAR ── */
 .rate-btns {
-  width: 100%;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 3%)),
+    rgb(35 38 44 / 72%);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 8px 20px rgb(0 0 0 / 20%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  align-content: center;
+ max-width:  50%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(7px, calc(6px + 0.313vw), 10px);
-  margin: 0px;
+  margin: 0 auto;
   flex-wrap: wrap;
-  padding: 0;
+  padding: 6px 8px;
 }
 
 .btn-good, .btn-bad, .btn-engage {
@@ -1273,15 +1282,19 @@ html.light-mode .post-video-error {
   margin: 0px;
   color: white;
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(14px, 1vw, 20px);
+  font-size: clamp(14px, 2vw, 20px);
   cursor: pointer;
-padding: 0;
+  padding: 0;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn-good, .btn-bad {
   position: relative;
   min-width: 20px;
+  gap: 4px;
+  line-height: 1;
 }
-.btn-good:hover, .btn-bad:hover, .btn-engage:hover { background: #1a1a1a; }
+.btn-good:hover, .btn-bad:hover, .btn-engage:hover { background: rgb(255 255 255 / 10%); }
 .btn-good.voted { color: #6ec98a; }
 .btn-bad.voted  { color: #e07070; }
 
@@ -1317,7 +1330,30 @@ padding: 0;
   );
 }
 
-.btn-good img, .btn-bad img, .commentbtn {
+.btn-good .rating-icon, .btn-bad .rating-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  margin: 0;
+  position: relative;
+}
+
+.btn-good .rating-icon,
+.btn-bad .rating-icon {
+  transition: transform 180ms ease, filter 180ms ease;
+}
+.btn-good .rating-icon { color: #6ec98a; }
+.btn-bad .rating-icon { color: #e07070; }
+.btn-good:not(.voted):hover .rating-icon {
+  transform: scale(1.14) rotate(-8deg);
+  filter: drop-shadow(0 0 5px rgb(110 201 138 / 65%));
+}
+.btn-bad:not(.voted):hover .rating-icon {
+  transform: scale(1.14) rotate(8deg);
+  filter: drop-shadow(0 0 5px rgb(224 112 112 / 65%));
+}
+
+.commentbtn {
   width: 20px;
   height: 28px;
   border: none;
@@ -1329,12 +1365,12 @@ padding: 0;
 
 
 
-.btn-good.voted img {
+.btn-good.voted .rating-icon {
   animation: like-pop 500ms ease-out;
   transform-origin: 50% 85%;
 }
 
-.btn-bad.voted img {
+.btn-bad.voted .rating-icon {
   animation: dislike-wiggle 500ms ease-in-out;
   transform-origin: 50% 70%;
 }
@@ -1363,9 +1399,20 @@ padding: 0;
     display: none;
   }
 
-  .btn-good.voted img,
-  .btn-bad.voted img {
+  .btn-good.voted .rating-icon,
+  .btn-bad.voted .rating-icon {
     animation: none;
+  }
+
+  .btn-good .rating-icon,
+  .btn-bad .rating-icon {
+    transition: none;
+  }
+
+  .btn-good:not(.voted):hover .rating-icon,
+  .btn-bad:not(.voted):hover .rating-icon {
+    transform: none;
+    filter: none;
   }
 }
 
@@ -1755,10 +1802,21 @@ html.light-mode .btn-engage {
   color: #222;
 }
 
+html.light-mode .btn-good span,
+html.light-mode .btn-bad span {
+  color: #111;
+}
+
+html.light-mode .rate-btns {
+  background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 58%));
+  border-color: rgb(0 0 0 / 8%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 8px 20px rgb(0 0 0 / 8%);
+}
+
 html.light-mode .btn-good:hover,
 html.light-mode .btn-bad:hover,
 html.light-mode .btn-engage:hover {
-  background: #eee;
+  background: rgb(0 0 0 / 6%);
 }
 
 html.light-mode .rate-bar-wrap {

@@ -391,6 +391,28 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatRatingCount(value) {
+  var count = Number(value);
+  if (!Number.isFinite(count) || count < 1000) return String(count || 0);
+
+  var divisor = 1000;
+  var suffix = "k";
+  if (count >= 1000000000) {
+    divisor = 1000000000;
+    suffix = "b";
+  } else if (count >= 1000000) {
+    divisor = 1000000;
+    suffix = "m";
+  }
+
+  var rounded = Math.round((count / divisor) * 10) / 10;
+  if (suffix === "k" && rounded >= 1000) {
+    rounded = 1;
+    suffix = "m";
+  }
+  return (rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1)) + suffix;
+}
+
 var BARE_TLDS =
   "com|org|net|ug|co\\.ug|or\\.ug|ac\\.ug|go\\.ug|ke|tz|rw|ng|gh|za|uk|us|ca|de|fr|in|io|me|tv|fm|to|cc|co|ly|gl|be|tk|" +
   "info|biz|app|dev|news|edu|gov|xyz|online|site|store|link|live|club|shop|tech|page|blog|wiki|media|world|today|top";
@@ -535,24 +557,27 @@ function showToast(msg) {
 function renderRatingsBar(postId) {
   return `
     <div class="rate-btns">
-      <button class="btn-good" id="bg-${postId}">
-        <img src="/pics/iconsthumbsup.png" alt="good">
+      <button class="btn-good" id="bg-${postId}" aria-label="Like">
+        <svg class="rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 10.5v10.75H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3.5Z"/>
+          <path d="m7.5 10.5 4.6-6.2a2.1 2.1 0 0 1 3.75 1.65L14.9 10.5h4.2a2.25 2.25 0 0 1 2.16 2.89l-1.77 6.25a2.25 2.25 0 0 1-2.16 1.61H7.5"/>
+        </svg>
         <span id="rgp-${postId}">0</span>
       </button>
       <div class="rate-bar-wrap">
         <div class="rate-bar-good" id="rg-${postId}" style="width:50%"></div>
         <div class="rate-bar-bad" id="rbd-${postId}" style="width:50%"></div>
       </div>
-      <button class="btn-bad" id="bb-${postId}">
-        <img src="/pics/iconsthumbsdown.png" alt="bad">
+      <button class="btn-bad" id="bb-${postId}" aria-label="Dislike">
+        <svg class="rating-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(180 12 12)">
+            <path d="M7.5 10.5v10.75H4a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3.5Z"/>
+            <path d="m7.5 10.5 4.6-6.2a2.1 2.1 0 0 1 3.75 1.65L14.9 10.5h4.2a2.25 2.25 0 0 1 2.16 2.89l-1.77 6.25a2.25 2.25 0 0 1-2.16 1.61H7.5"/>
+          </g>
+        </svg>
         <span id="rbp-${postId}">0</span>
       </button>
-      <button class="btn-engage" id="bte-${postId}">
-         <svg class="commentbtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.3 0-2.5-.3-3.6-.8L3 21l1.6-4.9A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/>
-  </svg>
-        <span id="cc-${postId}">0</span>
-      </button>
+     
     </div>
   `;
 }
@@ -730,8 +755,8 @@ function updateRatingBar(postId) {
 
   rg.style.width = goodPct + "%";
   rbd.style.width = badPct + "%";
-  rgp.textContent = good;
-  rbp.textContent = bad;
+  rgp.textContent = formatRatingCount(good);
+  rbp.textContent = formatRatingCount(bad);
 }
 
 
