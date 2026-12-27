@@ -601,7 +601,7 @@ h1 {
 #forup {
   font-family: "Poppins", sans-serif;;
   font-weight: 700;
-  font-size: clamp(20px, 3vw, 30px) !important;
+  font-size: clamp(18px, 2.5vw, 30px) !important;
   letter-spacing: 0.01em;
   color: white;
   margin: 15px 0;
@@ -636,7 +636,7 @@ b { font-size: clamp(11px, 1.5vw, 16px);
 
 
 p {
-  max-width: 98%;
+  max-width: 95%;
   font-family: "Lexend", Arial, sans-serif;
   font-size: clamp(13px, 0.4vw, 24px);
   color: white;

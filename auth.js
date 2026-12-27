@@ -237,7 +237,7 @@ function initSideMenu() {
       '</div>' +
       '<section class="side-background-picker" id="side-background-picker" aria-label="Get premium">' +
         '<h2>Get premium</h2>' +
-        '<p class="side-background-info">Sign in or create an account, then confirm your email from your profile using the link sent to your inbox. Visit JiScroL across 7 days to build your member tier. After verification, you get a verified badge and custom site-wide backgrounds.</p>' +
+        '<p class="side-background-info">Sign in or create an account,  Visit JiScroL across 7 days to build your member tier. After verification, you get a verified badge and custom site-wide backgrounds.</p>' +
         '<div class="side-verified-preview" aria-label="Example verified badge">' +
           '<span class="side-verified-name">Your name</span>' +
           '<svg class="side-verified-badge" viewBox="0 0 24 24" role="img" aria-label="Verified badge"><circle cx="12" cy="12" r="12" fill="#87ceeb"/><path d="m6.5 12.5 3.5 3.5 7-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -1192,7 +1192,7 @@ function attachSeeMore(postId) {
     toggleBody(postId, seeMore.getAttribute("data-body"));
   });
 }
-var BODY_LIMIT = 300;
+var BODY_LIMIT = 250;
 
 //  ARTICLE MEDIA
 
