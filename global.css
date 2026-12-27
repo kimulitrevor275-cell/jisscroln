@@ -656,11 +656,14 @@ p {
   cursor: pointer;
   display: inline-block;
   font: 600 clamp(13.2px, calc(12.6px + 0.188vw), 15px)/1.35 'Outfit', sans-serif;
+  font-family: inherit;
+  font-size: inherit;
 }
 .seeMore:hover { opacity: 0.8; }
 
 .body-link {
-  font-size: clamp(16px, 0.5vw, 30px);
+  font-family: inherit;
+  font-size: inherit;
   color: var(--site-accent);
   text-decoration: underline;
   word-break: break-all;
