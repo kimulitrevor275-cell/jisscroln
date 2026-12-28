@@ -380,7 +380,7 @@ function renderTrends(trends, tickers, polls) {
   trendsEl.innerHTML =
     `<h1 id="forup">
     Updates<a href="/trends/">
-    <img id="nxtp-icon" src="pics/nxtpage.png"></a>
+    </a>
     </h1>`;
 
   var newsAnchor = null;
