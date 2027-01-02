@@ -85,7 +85,7 @@
 }
 
 .news-card-compact img {
-  width: clamp(56px, calc(51.333px + 1.458vw), 70px);
+  width: clamp(60px, calc(51.333px + 1.458vw), 70px);
   height: auto;
   max-height: 90px;
   object-fit: contain;

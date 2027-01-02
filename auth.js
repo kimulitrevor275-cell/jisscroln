@@ -531,18 +531,16 @@ document.addEventListener("click", function (event) {
   if (!tag || typeof window.openJiSearch !== "function") return;
   window.openJiSearch(tag.getAttribute("data-tag"));
 });
+function formatArticleTime(value) {
+  var raw = String(value || "");
+  var d = new Date(raw);
 
-function formatTime(iso) {
-  var d = new Date(iso);
-  return (
-    d.toLocaleDateString("en-GB", {
-      day: "-digit",
-      month: "short",
-      year: "2-digit",
-    }) +
+  // only convert dates like 2027-01-02T14:30:00Z
+  if (!/^\d{4}-\d{2}-\d{2}/.test(raw) || isNaN(d.getTime())) return raw;
+
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "2-digit" }) +
     " | " +
-    d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
-  );
+    d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
 function showToast(msg) {
