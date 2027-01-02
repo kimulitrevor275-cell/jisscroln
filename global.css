@@ -254,8 +254,8 @@ html.light-mode .dc-chip-count { color: #16765f; }
   height: clamp(16px, 1.6vw, 20px);
 }
 h2,.headline{
-  font-family: 'outfit', serif;
-  font-size: clamp(1.3rem, 2.3vw, 3rem);
+  font-family: 'outfit', sans-serif;
+  font-size: clamp(1.2rem, 2.1vw, 3rem);
   letter-spacing: 0.01em;
   font-weight: light;
 }
@@ -639,10 +639,10 @@ b { font-size: clamp(11px, 1.5vw, 16px);
 
 p {
   max-width: 95%;
-  font-family: "Lexend", Arial, sans-serif;
-  font-size: clamp(13px, 0.4vw, 24px);
+  font-family: "Lexend", Arial, serif;
+  font-size: clamp(12px, 0.4vw, 24px);
   color: white;
-  line-height: 0.8;
+  line-height: 0.1;
   margin: clamp(5.6px, calc(4.8px + 0.25vw), 8px);
   margin-left: 4px;
 }
@@ -1276,7 +1276,7 @@ html.light-mode .post-video-error {
   gap: clamp(7px, calc(6px + 0.313vw), 10px);
   margin: 0 auto;
   flex-wrap: wrap;
-  padding: 6px 8px;
+  padding: 4px 4px;
 }
 
 .btn-good, .btn-bad, .btn-engage {
@@ -1287,15 +1287,15 @@ html.light-mode .post-video-error {
   margin: 0px;
   color: white;
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(14px, 2vw, 20px);
+  font-size: clamp(11px, 1.8vw, 18px);
   cursor: pointer;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn-good, .btn-bad {
   position: relative;
-  min-width: 20px;
+  min-width: 18px;
   gap: 4px;
   line-height: 1;
 }

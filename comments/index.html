@@ -215,7 +215,7 @@
     .article-copy {
       margin: 14px 0 0;
       color: var(--text);
-      font-size: max(18px, clamp(1rem, 2vw, 1.2rem));
+      font-size: max(12px, clamp(1rem, 1.1vw, 1.2rem));
       line-height: 1.55;
       white-space: pre-wrap;
       font-family: var(--siteFontBody);
@@ -319,23 +319,75 @@
       .article-vote .rating-icon { transition: none; }
       .article-vote:hover .rating-icon { transform: none; filter: none; }
     }
+.media-stage.has-media {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* clips horizontally without creating an old scroll-trap box */
+  isolation: isolate
+}
 
-    .media-stage.has-media .article-overlay { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 24px; padding: 0; }
-    .media-stage.has-media .headline { color: #fff; font-weight: 600; }
-    .media-stage.has-media .icon-btn { color: #fff; }
+.media-stage.has-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%; /* only the bottom third gets any shade */
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(12, 12, 12, 0.55) 60%,
+    var(--bg) 100%
+  );
+}
+.media-stage.has-media .article-overlay {
+ position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
 
-    html.light-mode .headline { color: var(--text) !important; }
-    html.light-mode .media-stage.has-media::after {
-      background: linear-gradient(
-        to bottom,
-        transparent 55%,
-        rgba(255, 255, 255, 0.18) 76%,
-        rgba(255, 255, 255, 0.76) 100%
-      );
-    }
-    html.light-mode .media-stage.has-media .headline {
-      color: var(--text) !important;
-    }
+.media-stage.has-media .headline {
+  line-height: 0.8;
+  color: #ffffff !important;
+  margin: 0;
+  max-width: 22ch;
+   
+}
+
+
+html.light-mode .media-stage.has-media::after {
+ background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(245, 245, 245, 0.6) 60%,
+    var(--bg) 100%
+  );
+}
+
+html.light-mode .media-stage.has-media .headline {
+  color: var(--text) !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 680px) {
+  .media-stage.has-media .article-overlay {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .media-stage.has-media .headline {
+    font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1.14;
+    max-width: none;
+  }
+}
     html.light-mode .media-stage.has-media .icon-btn {
       color: var(--text);
       border-color: rgba(13,18,28,0.18);

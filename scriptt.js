@@ -379,9 +379,19 @@ function renderTrends(trends, tickers, polls) {
 
   trendsEl.innerHTML =
     `<h1 id="forup">
-    Updates<a href="/trends/">
+     Articles & Updates<a href="/trends/">
     </a>
-    </h1>`;
+    <button aria-label="Filter" style="background:none;border:0;color:CurrentColor;cursor:pointer">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 5h18l-7 8v5l-4 2v-7z"/>
+  </svg>
+</button>
+    </h1>
+  
+    `
+    ;
 
   var newsAnchor = null;
   trends.forEach(function (post, index) {

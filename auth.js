@@ -1043,6 +1043,7 @@ function renderArticleByline(article = {}) {
     </button>
     <div>
       ${article.id ? bookmarkButtonMarkup(article.id) : ''}
+      
     </div>
     <div class="artlcom">
     
@@ -1074,8 +1075,8 @@ function bookmarkButtonMarkup(articleId) {
     ' aria-label="' + (saved ? "Remove bookmark" : "Save article") + '">' +
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>' +
-      "</svg>" +
-    "</button>"
+      "</svg>" + 
+    "</button>" 
   );
 }
 
@@ -1192,7 +1193,7 @@ function attachSeeMore(postId) {
     toggleBody(postId, seeMore.getAttribute("data-body"));
   });
 }
-var BODY_LIMIT = 250;
+var BODY_LIMIT = 220;
 
 //  ARTICLE MEDIA
 
